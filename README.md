@@ -50,21 +50,27 @@ Execute `npm start` depois do build para testar as rotas em modo de produção. 
 
 ## Estado atual
 
-| Rota | Estado na entrega 4 |
+| Rota | Estado na entrega 5 |
 | --- | --- |
 | `/` | Apresentação e links para o catálogo e o backlog. |
 | `/catalogo` | Catálogo público, busca por título no servidor e filtro de ano na URL. |
-| `/catalogo/busca-rapida` | Página aninhada com aviso sobre a futura busca interativa. |
+| `/catalogo/busca-rapida` | Busca no navegador com estado de carregamento e leitura da API própria. |
+| `GET /api/jogos` | Route Handler público que devolve resultados em JSON e valida os filtros. |
 | `/jogos/[id]` | Detalhes públicos com ano, resumo, imagem e opção de adicionar ao backlog. Celeste e Hades são pré-gerados. Os demais jogos abrem sob demanda. |
 | `/login` | Formulário de e-mail e senha e mensagem para credenciais inválidas. |
-| `/backlog` | Lista privada com alteração entre Quero Jogar, Jogando e Zerado, remoção e encerramento de sessão. |
+| `/backlog` | Lista privada com alteração de status, remoção e busca de jogos via Server Action. |
 
-Para testar o fluxo, abra um jogo no catálogo e selecione **Adicionar ao backlog**. Caso precise entrar, você volta ao jogo para confirmar a inclusão. Um novo item começa em **Quero Jogar**. Em **Backlog**, altere o status ou remova o jogo. Uma inclusão duplicada preserva o status atual.
+Para testar o fluxo, abra um jogo no catálogo e selecione **Adicionar ao backlog**. Caso precise entrar, você volta ao jogo para confirmar a inclusão. Se já estiver em **Backlog**, pesquise em **Buscar para adicionar** e inclua o jogo direto pelo resultado. Um novo item começa em **Quero Jogar**. Uma inclusão duplicada preserva o status atual.
 
-A busca rápida via API e a busca por título e ano via Server Action ficam para a entrega 5.
+### Requisições das buscas
+
+Ao pesquisar em **Busca rápida**, a aba **Network** do navegador mostra um `GET` para `/api/jogos?titulo=celeste&ano=2018`. A API devolve `200` com `{ "jogos": [...] }`, inclusive com lista vazia, `400` para filtros inválidos e `503` quando a consulta está indisponível. As respostas de erro incluem `{ "erro": "..." }`.
+
+Ao pesquisar em **Buscar para adicionar**, o formulário autenticado envia um `POST /backlog` processado pelo Next.js com o cabeçalho `Next-Action`. A busca recebe os campos `titulo` e `ano` e só consulta o catálogo. O botão de adição usa a ação de CRUD em um envio separado. [Registro de rede](docs/evidencias/entrega-5-network.txt).
 
 - [Requisitos e evidências](docs/requisitos.md)
 - [Registro das interações com IA](docs/interacoes-ia.md)
 - [Resultados da validação local da entrega 1](docs/requisitos.md#validação-local-da-entrega-1)
 - [Resultados da validação da entrega 3](docs/requisitos.md#validação-da-entrega-3)
 - [Resultados da validação da entrega 4](docs/requisitos.md#validação-da-entrega-4)
+- [Resultados da validação da entrega 5](docs/requisitos.md#validação-da-entrega-5)

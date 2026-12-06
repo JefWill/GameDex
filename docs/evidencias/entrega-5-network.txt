@@ -1,0 +1,19 @@
+GameDex — entrega 5
+Captura do domínio Network do Chrome DevTools Protocol no Chrome 158.0.8127.108.
+Aplicação em npm start local, com Auth e catálogo do Supabase hospedado.
+Falha de catálogo controlada no servidor local e falha de conexão provocada no navegador.
+Conteúdo selecionado: métodos, caminhos, status, tipo de resposta e resultados não sensíveis.
+
+R18/R19 — Enter, resultado válido | GET /api/jogos?titulo=cElEs&ano=2018 | 200 application/json | 1 jogo (Celeste)
+R19 — resultado vazio | GET /api/jogos?titulo=celeste&ano=2000 | 200 application/json | jogos = []
+R19 — filtro inválido | GET /api/jogos?titulo=celeste&ano=abc | 400 application/json | JSON com mensagem de validação
+R19 — parâmetros duplicados | GET /api/jogos?titulo=celeste&titulo=hades | 400 application/json | JSON com mensagem de validação
+R19 — falha injetada no catálogo | GET /api/jogos?titulo=falha-controlada | 503 application/json | JSON de indisponibilidade e botão reabilitado
+R18 — falha de conexão | GET /api/jogos?titulo=falha-rede | net::ERR_FAILED | botão reabilitado e campos preservados
+R18 — nova tentativa após falhas | GET /api/jogos?titulo=celeste&ano=2018 | 200 application/json | Celeste voltou a aparecer
+R20 — busca do backlog com resultado | POST /backlog | 200 text/x-component | Next-Action presente | FormData titulo=Hades e ano=2020 | 1 jogo; nenhuma mutação
+R20 — busca do backlog vazia | POST /backlog | 200 text/x-component | Next-Action presente | FormData titulo=Hades e ano=2000 | nenhum resultado; nenhuma mutação
+R20 — busca do backlog inválida | POST /backlog | 200 text/x-component | Next-Action presente | FormData com ano inválido | mensagem de validação
+R20 — falha injetada no catálogo | POST /backlog | 200 text/x-component | Next-Action presente | FormData da busca | mensagem de indisponibilidade; botão reabilitado
+
+A inclusão de teste foi removida. Os dados iniciais e as duas contas de demonstração foram preservados.

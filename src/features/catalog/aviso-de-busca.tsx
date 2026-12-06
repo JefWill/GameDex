@@ -1,8 +1,9 @@
 type AvisoDeBuscaProps = {
   titulo?: string;
   mensagem: string;
+  role?: "alert" | "status";
 };
 
-export function AvisoDeBusca({ titulo = "Em preparação.", mensagem }: AvisoDeBuscaProps) {
-  return <p className="notice"><strong>{titulo}</strong> {mensagem}</p>;
+export function AvisoDeBusca({ titulo = "Em preparação.", mensagem, role }: AvisoDeBuscaProps) {
+  return <p className="notice" role={role}><strong>{titulo}</strong> {mensagem}</p>;
 }

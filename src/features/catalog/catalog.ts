@@ -1,14 +1,23 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { getSupabaseConfig } from "../../lib/supabase/config";
+import type { CatalogSearchResult, GameSummary } from "./model";
 
 const SAMPLE_GAME_IDS = ["celeste", "hades"];
 
 type CatalogFilterInput = { titulo?: unknown; ano?: unknown };
-type GameSummary = { id: string; title: string; release_year: number };
 type GameDetails = GameSummary & { summary: string; image_path: string | null };
 
-export function normalizeCatalogFilters(input: CatalogFilterInput) {
+export function readCatalogFilters(source: { getAll(name: string): unknown[] }): CatalogFilterInput {
+  function read(name: string) {
+    const values = source.getAll(name);
+    return values.length > 1 ? values : values[0];
+  }
+
+  return { titulo: read("titulo"), ano: read("ano") };
+}
+
+export function normalizeCatalogFilters(input: CatalogFilterInput, { titleRequired = false } = {}) {
   if ((input.titulo != null && typeof input.titulo !== "string") ||
       (input.ano != null && typeof input.ano !== "string")) {
     return { valid: false, message: "Informe apenas um título e um ano." } as const;
@@ -22,6 +31,9 @@ export function normalizeCatalogFilters(input: CatalogFilterInput) {
   }
   if (year && (!/^\d{4}$/.test(year) || year === "0000")) {
     return { valid: false, message: "Informe um ano válido com quatro algarismos." } as const;
+  }
+  if (titleRequired && !title) {
+    return { valid: false, message: "Informe um título para pesquisar." } as const;
   }
   if (year && !title) {
     return { valid: false, message: "Informe um título para filtrar por ano." } as const;
@@ -42,9 +54,9 @@ function createPublicCatalogClient(request: typeof fetch) {
   });
 }
 
-export async function searchGames(input: CatalogFilterInput) {
-  const filters = normalizeCatalogFilters(input);
-  if (!filters.valid) return { status: "invalid", message: filters.message } as const;
+export async function searchGames(input: CatalogFilterInput, options?: { titleRequired?: boolean }): Promise<CatalogSearchResult> {
+  const filters = normalizeCatalogFilters(input, options);
+  if (!filters.valid) return { status: "invalid", message: filters.message };
 
   try {
     const client = createPublicCatalogClient((input, init) => fetch(input, { ...init, cache: "no-store" }));
@@ -58,11 +70,11 @@ export async function searchGames(input: CatalogFilterInput) {
     if (filters.year !== null) query = query.eq("release_year", filters.year);
 
     const { data, error } = await query.order("title").order("id").limit(50).overrideTypes<GameSummary[]>();
-    if (error) return { status: "unavailable" } as const;
+    if (error) return { status: "unavailable" };
 
-    return { status: "ok", games: data } as const;
+    return { status: "ok", games: data };
   } catch {
-    return { status: "unavailable" } as const;
+    return { status: "unavailable" };
   }
 }
 

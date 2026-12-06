@@ -1,6 +1,6 @@
 # GameDex · Requisitos e evidências
 
-**Entregas 1 a 4 · 06/12/2026.** A coluna «Local da evidência» aponta para arquivos e verificações observadas ou identifica onde a evidência ainda deverá ser reunida. Issues e PRs ficam para quando houver um repositório remoto.
+**Entregas 1 a 5 · 06/12/2026.** A coluna «Local da evidência» aponta para arquivos e verificações observadas ou identifica onde a evidência ainda deverá ser reunida. Issues e PRs ficam para quando houver um repositório remoto.
 
 ## Receitas 13–21
 
@@ -11,9 +11,9 @@
 | R15 | Layouts e navegação | Navegar por `Link` entre home e catálogo e entre os dois modos de busca. Verificar que o menu global aparece em todas as rotas, o menu local só aparece no catálogo e ambos os layouts renderizam `children`. | Concluído | [Layout raiz](../src/app/layout.tsx), [layout do catálogo](../src/app/catalogo/layout.tsx) e [teste no Chrome](#navegação-local). |
 | R16 | Busca no servidor | Aguardar `searchParams`, pesquisar por título e ano e distinguir resultado, lista vazia, filtros inválidos e falha. | Verificado | [Teste da busca no Supabase hospedado](#navegador-com-supabase-hospedado) e [testes de vazio, entrada inválida e serviço indisponível na Data API simulada](#r16--busca-no-servidor). |
 | R17 | Formulário GET e URL | Enviar título e ano com Enter, atualizar a URL via `router.push`, preservar o formulário no layout e repetir a pesquisa via URL, voltar e avançar. | Verificado em produção local | [Formulário](../src/features/catalog/catalog-search-form.tsx), [layout aninhado](<../src/app/catalogo/(consulta-url)/layout.tsx>) e [evidência R17](#r17--formulário-e-histórico). |
-| R18 | Busca no navegador com `useState` | Controlar campos e resultados com `useState`, enviar via `onSubmit`, bloquear o botão durante a consulta e reativá-lo em `finally`, inclusive em caso de erro. | Pendente | Futuro componente cliente e roteiro em `/catalogo/busca-rapida`. |
-| R19 | API própria com Route Handler | Conferir o `GET /api/jogos` na aba Network, o JSON consumido por `fetch`, `200` com ou sem resultados, `400` para filtro inválido e `503` quando o catálogo estiver indisponível. | Pendente | Futuro `src/app/api/jogos/route.ts` e evidência HTTP na busca rápida. |
-| R20 | Busca com Server Actions | Validar `FormData` em uma função assíncrona de um módulo `'use server'`, mostrar sucesso, vazio e ano inválido e observar o POST na aba Network. | Pendente | Futura busca para adicionar jogos em `/backlog` e evidência HTTP. |
+| R18 | Busca no navegador com `useState` | Controlar campos e resultados com `useState`, enviar via `onSubmit`, bloquear o botão durante a consulta e reativá-lo em `finally`, inclusive em caso de erro. | Verificado | [Componente cliente](../src/features/catalog/quick-search.tsx) e [evidência no Chrome](#r18--busca-rápida). |
+| R19 | API própria com Route Handler | Conferir o `GET /api/jogos` na aba Network, o JSON consumido por `fetch`, `200` com ou sem resultados, `400` para filtro inválido e `503` quando o catálogo estiver indisponível. | Verificado | [Route Handler](../src/app/api/jogos/route.ts), [consulta e validação](../src/features/catalog/catalog.ts) e [captura Network](evidencias/entrega-5-network.txt). |
+| R20 | Busca com Server Actions | Validar `FormData` em uma função assíncrona de um módulo `'use server'`, mostrar sucesso, vazio e ano inválido e observar o POST na aba Network. | Verificado | [Server Action de busca](../src/features/backlog/search-action.ts), [formulário do backlog](../src/features/backlog/search-form.tsx) e [captura dos POSTs da busca](evidencias/entrega-5-network.txt). |
 | R21 | Rotas dinâmicas e geração estática | Usar `await params`, `next/image`, `generateStaticParams` e `notFound()`. Conferir dois IDs pré-gerados no build, um ID válido sob demanda e um ID inexistente com `404` após `npm start`. | Verificado | [Build com Supabase hospedado](evidencias/entrega-4-build-hospedado.txt), [Portal 2 sob demanda com Supabase hospedado](#navegador-com-supabase-hospedado) e [imagem, HTTP 404 e erro do serviço na Data API simulada](#r21--pré-geração-e-detalhes). |
 
 ## Unidade 3
@@ -21,7 +21,7 @@
 | ID | Requisito | Critério de aceite | Estado | Local da evidência |
 | --- | --- | --- | --- | --- |
 | P01 | Banco de dados online | Aplicar migrations de schema e catálogo num banco hospedado e observar a persistência do backlog após recarregar. | Concluído | [Histórico remoto, 15 jogos e persistência no navegador](#validação-da-entrega-4). |
-| P02 | API própria ou Server Actions | Demonstrar ao menos um dos mecanismos exigidos pela unidade. O plano prevê os dois, com os critérios de R19 e R20. | Concluído para a unidade | [Server Actions de CRUD](../src/features/backlog/actions.ts) exercitadas no navegador com Supabase hospedado. R19 e a busca específica de R20 ficam para a entrega 5. |
+| P02 | API própria ou Server Actions | Demonstrar ao menos um dos mecanismos exigidos pela unidade. O plano prevê os dois, com os critérios de R19 e R20. | Concluído | [GET da API e POST da busca por Server Action](evidencias/entrega-5-network.txt) exercitados no navegador com Supabase hospedado. |
 | P03 | Ao menos um CRUD | Adicionar um jogo em Quero Jogar, listar, mudar para Jogando e Zerado, remover e recarregar para confirmar. | Concluído | [Fluxo de CRUD no navegador com Supabase hospedado](#navegador-com-supabase-hospedado). |
 | P04 | Autenticação | Entrar, sair, testar o redirecionamento sem sessão e validar com duas contas que cada uma só acessa e altera os próprios itens. | Concluído | [Login e logout no navegador](#navegador-com-supabase-hospedado) e [isolamento com clientes autenticados na Data API hospedada](#isolamento-na-data-api-hospedada). |
 | P05 | Ao menos uma página ou funcionalidade | Pesquisar, abrir os detalhes e organizar um jogo no backlog. | Concluído | [Fluxo integrado no navegador com Supabase hospedado](#navegador-com-supabase-hospedado). |
@@ -128,4 +128,26 @@ O navegador confirmou o redirecionamento de `/backlog` sem sessão, a rejeição
 
 A e B se autenticaram em clientes separados com a chave publicável. Cada uma inseriu o mesmo jogo no próprio backlog e leu somente seu item. A consulta cruzada retornou zero linhas em ambas as direções. Para B, a tentativa de alterar e excluir a linha de A afetou zero linhas. O INSERT em nome de A e a tentativa de transferir a linha de B para A retornaram `42501`. A releitura comparou todos os campos e confirmou que ambos os itens permaneceram intactos. Os itens descartáveis foram removidos com os próprios clientes e as duas listas ficaram vazias. As contas de demonstração foram preservadas.
 
-A busca rápida via GET e a busca por título e ano via Server Action ficam para a entrega 5. As Actions de CRUD atendem P02, e R20 permanece pendente.
+Nesta etapa, as Actions de CRUD atenderam P02. A busca rápida via GET e a busca específica de R20 foram verificadas na [entrega 5](#validação-da-entrega-5).
+
+## Validação da entrega 5
+
+### Ambiente e comandos
+
+`npm run lint`, `npm run typecheck` e `npm run build` terminaram com código `0`. O build usou a configuração local do Supabase hospedado, listou `/api/jogos` como rota dinâmica e manteve Celeste e Hades pré-gerados. Os testes usaram `npm start` em loopback e Chrome `158.0.8127.108` via Playwright. A [captura Network](evidencias/entrega-5-network.txt) veio do Chrome DevTools Protocol e registra apenas método, caminho, status, tipo de resposta e resultado observado. A consulta saudável usou o banco hospedado. As falhas foram provocadas no servidor local ou na conexão do navegador.
+
+### R18 · Busca rápida
+
+A busca `cElEs` com `2018` foi enviada por Enter e retornou Celeste com link para os detalhes. O botão ficou indisponível durante a requisição. Após uma falha de catálogo e uma falha de conexão, o botão voltou ao normal e os campos preservaram os valores. Uma nova tentativa retornou Celeste.
+
+### R19 · Route Handler
+
+O Network mostrou `GET /api/jogos` com `200` e um jogo, `200` com `jogos: []`, `400` para ano inválido ou título duplicado na URL e `503` quando a consulta foi interrompida no servidor local. A interface consumiu o JSON e exibiu estados distintos para resultado vazio e falha.
+
+### R20 · Busca via Server Action
+
+No backlog autenticado, o Network mostrou `POST /backlog` com `Next-Action` e `FormData` para Hades em `2020` e `2000`. O primeiro retornou um jogo e o segundo mostrou a lista vazia. Ambos foram HTTP `200`, com resultados da ação transportados no corpo do Next.js. Também foram verificados ano inválido e indisponibilidade da consulta, com mensagens distintas. A lista privada permaneceu igual após os dois POSTs de busca.
+
+### Regressão do CRUD e limpeza
+
+O mesmo resultado da busca permitiu adicionar Hades em Quero Jogar. O item foi alterado para Jogando e, após outra tentativa de adição, todos os seus campos permaneceram iguais. O status persistiu após recarregar. O teste removeu o item e comparou as listas com o estado inicial. As duas contas de demonstração e seus dados preexistentes foram preservados. O acesso direto ao backlog após sair redirecionou para `/login`.

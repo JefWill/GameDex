@@ -9,7 +9,7 @@ function ActionMessage({ result }: { result: BacklogActionResult | null }) {
   return result && <p className="notice" role={result.status === "error" ? "alert" : "status"}>{result.message}</p>;
 }
 
-export function AddBacklogForm({ gameId }: { gameId: string }) {
+export function AddBacklogForm({ gameId, showBacklogLink = true }: { gameId: string; showBacklogLink?: boolean }) {
   const [result, action, pending] = useActionState(addBacklogGame, null);
 
   return (
@@ -19,7 +19,7 @@ export function AddBacklogForm({ gameId }: { gameId: string }) {
         {pending ? "Adicionando…" : "Adicionar ao backlog"}
       </button>
       <ActionMessage result={result} />
-      {result && result.status !== "error" && <Link href="/backlog">Ver meu backlog</Link>}
+      {showBacklogLink && result && result.status !== "error" && <Link href="/backlog">Ver meu backlog</Link>}
     </form>
   );
 }

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { logout } from "../../features/auth/actions";
 import { BacklogEntryControls } from "../../features/backlog/forms";
 import { type BacklogStatus, statusLabels } from "../../features/backlog/model";
+import { BacklogSearchForm } from "../../features/backlog/search-form";
 import { getAuthenticatedSupabase } from "../../lib/supabase/server";
 
 export const metadata: Metadata = { title: "Backlog" };
@@ -58,6 +59,7 @@ export default async function BacklogPage({ searchParams }: {
           ))}
         </ul>
       )}
+      <BacklogSearchForm />
     </section>
   );
 }

@@ -1,0 +1,10 @@
+export type GameSummary = { id: string; title: string; release_year: number };
+
+export type CatalogSearchResult =
+  | { status: "ok"; games: GameSummary[] }
+  | { status: "invalid"; message: string }
+  | { status: "unavailable" };
+
+export type CatalogApiResponse = { jogos: GameSummary[] } | { erro: string };
+
+export const catalogUnavailableMessage = "Não foi possível consultar os jogos. Tente novamente mais tarde.";

@@ -318,3 +318,61 @@ commit local e informe branch, commit, resultados e pendências.
 ```
 
 O usuário confirmou a criação do projeto na única organização disponível, condicionada ao plano gratuito.
+
+## IA-006 · Busca rápida e busca no backlog · 06/12/2026
+
+**Ferramenta:** Codex.  
+**Resultado utilizado:** busca rápida com estado no navegador, `GET /api/jogos`, busca autenticada por Server Action e captura de rede no Chrome.  
+**Rastreabilidade:** [validação da entrega 5](requisitos.md#validação-da-entrega-5). O commit pode ser localizado com `git log -- docs/interacoes-ia.md`.
+
+### Prompt do usuário
+
+```text
+Implemente a entrega 5 do GameDex: busca rápida com useState e API
+própria, e busca para adicionar ao backlog via Server Action.
+
+Confira o Git, leia README.md, docs/requisitos.md e
+docs/interacoes-ia.md e consulte as receitas 18 a 20. Crie a branch
+feat/entrega-5-buscas a partir do commit c99ef60 da entrega 4.
+Preserve a main, o CRUD e as evidências anteriores.
+
+1. Busca rápida e Route Handler — R18 e R19
+Implemente GET /api/jogos?titulo=...&ano=... com um Route Handler
+que retorne JSON. Reutilize a validação e a consulta de catálogo
+da entrega 3. Retorne 200 inclusive para lista vazia, 400 para
+filtros inválidos e 503 se o catálogo estiver indisponível.
+
+Conecte /catalogo/busca-rapida ao endpoint com fetch em um
+componente cliente. Use useState para controlar os campos, os
+resultados e o carregamento. Aceite envio por Enter, mantenha os
+valores digitados e libere o botão no finally, inclusive após
+falhas. Diferencie carregamento, lista vazia e erro. Ligue os
+resultados à página de detalhes e reutilize os componentes
+existentes quando fizer sentido.
+
+2. Busca via Server Action — R20
+Adicione ao /backlog uma seção "Buscar para adicionar", com
+título e ano opcional. Use uma função assíncrona em módulo
+'use server' que receba FormData, valide a sessão e os filtros,
+consulte o catálogo e retorne um resultado serializável. Ligue
+os resultados ao fluxo de adição já existente. Preserve a regra
+de duplicidade e as verificações de autorização do CRUD.
+
+A evidência de R20 deve mostrar a própria busca via Server
+Action, com e sem resultados. Registre na aba Network o POST
+dessa busca e o GET da busca rápida para demonstrar os dois fluxos.
+
+3. Validação e documentação
+Rode lint, typecheck e build com a configuração hospedada já
+existente. No navegador, teste busca válida, filtros inválidos,
+resultado vazio e falha de consulta. Confira a recuperação do
+botão após falha na busca rápida. Teste buscar pelo backlog,
+adicionar um jogo e confirmar sua persistência após recarregar.
+Remova os itens criados no teste e preserve as contas de demonstração.
+
+Atualize README.md, docs/requisitos.md e docs/interacoes-ia.md.
+Registre este prompt e vincule R18, R19 e R20 ao código e às
+evidências verificadas. Faça um commit local. Informe branch,
+commit, resultados e pendências. Mantenha a publicação no GitHub
+para a etapa de integração e entrega.
+```

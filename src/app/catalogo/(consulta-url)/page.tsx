@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { AvisoDeBusca } from "../../../features/catalog/aviso-de-busca";
 import { searchGames } from "../../../features/catalog/catalog";
+import { GameResults } from "../../../features/catalog/game-results";
+import { catalogUnavailableMessage } from "../../../features/catalog/model";
 
 export const metadata: Metadata = { title: "Catálogo" };
 
@@ -14,23 +15,8 @@ export default async function CatalogoPage({ searchParams }: {
     return <AvisoDeBusca titulo="Filtros inválidos." mensagem={result.message} />;
   }
   if (result.status === "unavailable") {
-    return <AvisoDeBusca titulo="Catálogo indisponível." mensagem="Não foi possível consultar os jogos. Tente novamente mais tarde." />;
-  }
-  if (result.games.length === 0) {
-    return <AvisoDeBusca titulo="Nenhum jogo encontrado." mensagem="Altere o título ou o ano e pesquise novamente." />;
+    return <AvisoDeBusca titulo="Catálogo indisponível." mensagem={catalogUnavailableMessage} />;
   }
 
-  return (
-    <section className="catalog-results" aria-labelledby="catalog-results-heading">
-      <h2 id="catalog-results-heading">Jogos</h2>
-      <ul>
-        {result.games.map((game) => (
-          <li key={game.id}>
-            <Link href={`/jogos/${encodeURIComponent(game.id)}`}>{game.title}</Link>
-            <span>{game.release_year}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+  return <GameResults games={result.games} />;
 }
