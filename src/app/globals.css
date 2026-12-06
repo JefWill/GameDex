@@ -10,7 +10,7 @@
 body { margin: 0; }
 a { color: #b5c5ff; text-underline-offset: 0.24em; }
 a:hover { color: #e0e7ff; }
-a:focus-visible { outline: 2px solid #c5edb4; outline-offset: 4px; }
+:is(a, button, input):focus-visible { outline: 2px solid #c5edb4; outline-offset: 4px; }
 
 .container { width: min(100% - 2rem, 68rem); margin-inline: auto; }
 .site-header { border-bottom: 1px solid #33394e; }
@@ -49,3 +49,17 @@ h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; }
 .notice { max-width: 64ch; color: #c6cce0; }
 .notice strong { color: #f0f2fa; }
 .status-list { padding-left: 1.25rem; gap: 0.25rem 2rem; }
+
+.login-form { display: grid; gap: 1rem; justify-items: start; max-width: 24rem; }
+.login-form label { display: grid; gap: 0.25rem; width: 100%; }
+.login-form input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  border: 1px solid #59617a;
+  border-radius: 0.45rem;
+  background: #10131d;
+}
+
+button.primary-link { font-family: inherit; font-size: 1rem; border: 0; cursor: pointer; }
+button.primary-link:disabled { opacity: 0.55; cursor: default; }

@@ -1,0 +1,16 @@
+insert into public.games (id, title, release_year, summary) values
+  ('a-short-hike', 'A Short Hike', 2019, 'Explore uma ilha a pé e pelo ar enquanto procura um caminho para o topo da montanha.'),
+  ('bastion', 'Bastion', 2011, 'Reúna recursos e reconstrua um refúgio em um mundo fragmentado por uma calamidade.'),
+  ('celeste', 'Celeste', 2018, 'Suba uma montanha em fases de plataforma que exigem saltos e movimentos precisos.'),
+  ('disco-elysium', 'Disco Elysium', 2019, 'Investigue um crime em Revachol por meio de conversas, escolhas e conflitos internos.'),
+  ('gris', 'Gris', 2018, 'Atravesse cenários em transformação à medida que novas cores e habilidades abrem caminhos.'),
+  ('hades', 'Hades', 2020, 'Tente escapar do submundo em corridas nas quais diferentes deuses oferecem poderes.'),
+  ('hollow-knight', 'Hollow Knight', 2017, 'Explore um reino subterrâneo e volte a regiões anteriores com novas habilidades.'),
+  ('into-the-breach', 'Into the Breach', 2018, 'Proteja cidades com um esquadrão de mechas em batalhas táticas por turnos.'),
+  ('outer-wilds', 'Outer Wilds', 2019, 'Investigue um pequeno sistema solar e monte pistas que persistem entre ciclos de tempo.'),
+  ('portal-2', 'Portal 2', 2011, 'Resolva salas de teste usando portais para deslocar pessoas e objetos.'),
+  ('return-of-the-obra-dinn', 'Return of the Obra Dinn', 2018, 'Reconstrua o destino da tripulação de um navio a partir de cenas e testemunhos.'),
+  ('stardew-valley', 'Stardew Valley', 2016, 'Cuide de uma fazenda, explore os arredores e conheça os moradores da vila.'),
+  ('the-witness', 'The Witness', 2016, 'Explore uma ilha e deduza as regras que ligam seus painéis de quebra-cabeça.'),
+  ('tunic', 'Tunic', 2022, 'Guie uma raposa por ruínas e reúna páginas de um manual para entender o mundo.'),
+  ('undertale', 'Undertale', 2015, 'Atravesse um mundo subterrâneo onde conversar e poupar adversários muda o percurso.');

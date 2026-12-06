@@ -1,6 +1,6 @@
 # GameDex · Requisitos e evidências
 
-**Entrega 1 · Fundação · 06/12/2026.** A coluna «Local da evidência» aponta para arquivos e verificações observadas ou identifica onde a evidência ainda deverá ser reunida. Issues e PRs ficam para quando houver um repositório remoto.
+**Entregas 1 e 2 · 06/12/2026.** A coluna «Local da evidência» aponta para arquivos e verificações observadas ou identifica onde a evidência ainda deverá ser reunida. Issues e PRs ficam para quando houver um repositório remoto.
 
 ## Receitas 13–21
 
@@ -20,10 +20,10 @@
 
 | ID | Requisito | Critério de aceite | Estado | Local da evidência |
 | --- | --- | --- | --- | --- |
-| P01 | Banco de dados online | Aplicar migrations de schema e catálogo num banco hospedado e observar a persistência do backlog após recarregar. | Pendente | Futuras migrations em `supabase/migrations/` e verificação de persistência. |
+| P01 | Banco de dados online | Aplicar migrations de schema e catálogo num banco hospedado e observar a persistência do backlog após recarregar. | Parcial | [Migrations](../supabase/migrations/) aplicadas em PostgreSQL local descartável. Aplicação hospedada e persistência pela futura interface de CRUD pendentes. |
 | P02 | API própria ou Server Actions | Demonstrar ao menos um dos mecanismos exigidos pela unidade. O plano prevê os dois, com os critérios de R19 e R20. | Pendente | Futuras evidências de R19 e R20. |
 | P03 | Ao menos um CRUD | Adicionar um jogo em Quero Jogar, listar, mudar para Jogando e Zerado, remover e recarregar para confirmar. | Pendente | Futuro roteiro de CRUD em `/backlog`. |
-| P04 | Autenticação | Entrar, sair, testar o redirecionamento sem sessão e validar com duas contas que cada uma só acessa e altera os próprios itens. | Pendente | Futuras verificações em `/login` e `/backlog` e políticas de acesso do banco. |
+| P04 | Autenticação | Entrar, sair, testar o redirecionamento sem sessão e validar com duas contas que cada uma só acessa e altera os próprios itens. | Parcial | [Navegador com Auth simulado](#autenticação-no-navegador) e [políticas testadas em PostgreSQL local](#banco-e-isolamento-local). A verificação com duas contas hospedadas segue pendente. |
 | P05 | Ao menos uma página ou funcionalidade | Conferir as páginas iniciais. Para o aceite do produto previsto no plano, pesquisar, abrir os detalhes e organizar um jogo no backlog. | Parcial | [Home](../src/app/page.tsx) e [rotas do projeto](../src/app/). Fluxo final pendente. |
 | P06 | Grupo, GitHub e evolução | Informar até três integrantes, link acessível do GitHub e evolução real em relação à semana anterior, vinculada a um commit ou tag. | Pendente | Futura resposta na plataforma da disciplina e histórico do repositório no GitHub. |
 | P07 | Registro das interações com IA | Abrir o link no README, conferir os prompts de planejamento e de implementação e identificar as entregas correspondentes. | Concluído | [README](../README.md) e [registro de interações](interacoes-ia.md). O prompt de planejamento foi comparado com o original, e os caminhos locais do prompt de implementação foram redigidos. |
@@ -51,3 +51,31 @@ O registro público do npm indicou `15.5.29` na tag `backport` do Next.js e acei
 ### Navegação local
 
 O Chrome `158.0.8127.108`, em modo headless pelo Playwright, abriu as quatro rotas do build de produção em `127.0.0.1` e recebeu `200` em cada uma. O teste conferiu o título de cada página, o menu global em todas, o menu local nas duas páginas do catálogo, os dois avisos distintos passados por props e os três status previstos do backlog. Os cliques percorreram home, catálogo, busca rápida, catálogo, backlog e home sem recarregar o documento. Em um viewport de `390 × 844`, as páginas não apresentaram rolagem horizontal. O servidor local foi encerrado ao terminar o teste.
+
+## Validação da entrega 2
+
+### Lint, tipos e build
+
+`npm run lint`, `npm run typecheck` e `npm run build` terminaram com código `0`. O build foi feito sem credenciais do Supabase. `/`, `/catalogo` e `/catalogo/busca-rapida` continuaram estáticas, enquanto `/login` e `/backlog` foram classificadas como dinâmicas. O backlog é explicitamente dinâmico para validar a sessão em tempo de execução, inclusive quando as variáveis são fornecidas somente ao iniciar o servidor. O layout raiz e os arquivos das receitas R13–R15 permanecem iguais aos da entrega 1.
+
+### Autenticação no navegador
+
+O Chrome `158.0.8127.108`, via Playwright, abriu o build de produção conectado a um serviço Auth simulado em loopback. Foram observados o redirecionamento de `/backlog` sem sessão, o aviso de credenciais inválidas, os logins de A e B em contextos separados, o cookie `HttpOnly` e a manutenção do login após recarregar. Após sair com A, o cookie de A foi removido e o acesso direto voltou para `/login`. A sessão de B permaneceu ativa e, após sua invalidação no serviço de teste, também redirecionou para `/login`.
+
+### Banco e isolamento local
+
+As duas migrations foram executadas na ordem em um PostgreSQL 19 descartável via PGlite `0.6.1`. O teste configurou as roles `anon` e `authenticated`, uma tabela substituta para `auth.users` e uma função `auth.uid()` baseada na identidade da sessão de teste. As policies e as constraints executadas foram as das migrations do projeto.
+
+- O visitante e a conta autenticada leram os 15 jogos. O visitante recebeu `42501` ao consultar o backlog ou tentar escrever no catálogo.
+- A e B adicionaram o mesmo jogo às próprias listas. A duplicidade na mesma conta foi rejeitada com `23505`, um status inválido com `23514` e contas ou jogos inexistentes com `23503`.
+- B viu apenas o próprio item. A consulta pelo ID do item de A retornou zero linhas, e as tentativas de alteração e exclusão afetaram zero linhas. Inserir em nome de A e transferir um item próprio para A foram rejeitados com `42501`.
+- B alterou o status e removeu seu item. A releitura pela conta A confirmou que todos os campos do item de A permaneceram intactos. Os itens e usuários descartáveis foram removidos antes de encerrar o banco em memória.
+
+### Verificação no Supabase hospedado
+
+O conector não listou um projeto GameDex autorizado e o workspace não continha configuração de projeto nem contas de demonstração. Nenhuma migration ou operação de teste foi executada em um projeto hospedado. Seguem pendentes:
+
+1. Aplicar as migrations ao projeto autorizado e conferir os 15 jogos pela Data API com a chave publicável.
+2. Entrar no Chrome com uma conta de demonstração real, testar credenciais inválidas, sair e reabrir `/backlog` diretamente.
+3. Autenticar dois clientes com a chave publicável e com as credenciais de A e B. Criar um item descartável por conta, confirmar as duas leituras próprias e verificar que B lê, altera e exclui zero linhas ao filtrar pelo ID de A. Confirmar a rejeição do INSERT com `user_id` de A e da transferência de um item de B para A.
+4. Reconsultar o item com A e comparar todos os campos com o estado anterior. Remover os itens descartáveis com seus respectivos proprietários e verificar que foram removidos. A persistência do backlog pela interface fica para a entrega de CRUD.

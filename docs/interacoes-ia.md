@@ -116,3 +116,64 @@ Ao terminar, informe os arquivos criados, os comandos executados e
 seus resultados, quais receitas já têm evidência e o que ficou
 pendente para a entrega 2.
 ```
+
+## IA-003 · Banco, autenticação e isolamento · 06/12/2026
+
+**Ferramenta:** Codex.  
+**Resultado utilizado:** migrations versionadas, catálogo inicial, sessão Supabase em cookies, rota privada e verificações da entrega 2.  
+**Rastreabilidade:** [validação da entrega 2](requisitos.md#validação-da-entrega-2). O commit local pode ser localizado com `git log -- docs/interacoes-ia.md`.
+
+### Prompt do usuário
+
+```text
+Implemente a entrega 2 do GameDex: banco online, migrations, autenticação
+e validação do isolamento do backlog.
+
+Antes de editar, confira o estado do Git. O ponto de partida esperado é
+a main limpa no commit 822b37a. Leia README.md, docs/requisitos.md e
+docs/interacoes-ia.md. Preserve a fundação e as evidências de R13–R15.
+Use uma branch de trabalho para esta entrega.
+
+1. Banco
+Crie migrations versionadas para games e backlog_entries e carregue o
+catálogo inicial com IDs estáveis. Use chaves estrangeiras para vincular
+o backlog à conta e ao jogo. Garanta um item por usuário e jogo no banco
+e restrinja status a want_to_play, playing e completed.
+
+Habilite RLS e declare os grants na migration. O catálogo tem leitura
+pública. O backlog pertence à conta autenticada e exige uma política
+de propriedade para cada operação. Em UPDATE, valide tanto a linha
+existente quanto a resultante. Configure variáveis em .env.example com
+valores fictícios. Mantenha senhas e chaves secretas fora do Git.
+
+2. Autenticação
+Implemente /login e logout com Supabase Auth, e-mail e senha, usando
+sessão em cookies. Use contas de demonstração. Valide a identidade no
+servidor ao abrir /backlog e redirecione para /login quando a sessão
+for inválida ou estiver ausente. Preserve o layout raiz independente
+da sessão para a geração estática de detalhes na próxima entrega.
+
+3. Verificação
+Rode lint, typecheck e build. No navegador, confira login válido,
+credenciais inválidas, logout e acesso direto a /backlog após sair.
+
+No projeto Supabase autorizado para o GameDex, use duas contas de teste
+e dados descartáveis. Confirme que cada conta acessa o próprio item,
+que a conta B não lê, altera nem exclui o item da conta A e que B não
+consegue inserir um item em nome de A. Faça as verificações com os
+clientes autenticados das contas e confirme que o item de A permaneceu
+intacto. Limpe os dados de teste ao final. Se não houver um projeto
+hospedado autorizado ou contas disponíveis, conclua o trabalho local
+e registre precisamente quais verificações ficaram pendentes.
+
+4. Rastreabilidade
+Atualize o README com a configuração e a ordem de aplicação das
+migrations. Registre evidências de P01 e P04 em docs/requisitos.md
+conforme o que foi verificado. Registre este prompt em
+docs/interacoes-ia.md, redigindo caminhos locais quando necessário.
+Faça um commit local com as mudanças verificadas.
+
+Mantenha o escopo desta entrega. Buscas, detalhes de jogos e interface
+de CRUD permanecem para as próximas etapas. Ao terminar, informe a
+branch, o commit, as verificações executadas e o que segue pendente.
+```
