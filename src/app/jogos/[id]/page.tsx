@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AddBacklogForm } from "../../../features/backlog/forms";
 import { getGame, getSampleGameParams } from "../../../features/catalog/catalog";
 
 export const dynamicParams = true;
@@ -26,6 +27,7 @@ export default async function GameDetailsPage({ params }: { params: Promise<{ id
         <h1>{game.title}</h1>
         <p>Ano de lançamento {game.release_year}</p>
         <p>{game.summary}</p>
+        <AddBacklogForm gameId={game.id} />
         <Link href="/catalogo">Voltar ao catálogo</Link>
       </div>
     </article>

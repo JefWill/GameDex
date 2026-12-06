@@ -1,39 +1,63 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { logout } from "../../features/auth/actions";
-import { createSupabaseServerClient } from "../../lib/supabase/server";
+import { BacklogEntryControls } from "../../features/backlog/forms";
+import { type BacklogStatus, statusLabels } from "../../features/backlog/model";
+import { getAuthenticatedSupabase } from "../../lib/supabase/server";
 
 export const metadata: Metadata = { title: "Backlog" };
 export const dynamic = "force-dynamic";
 
+type BacklogEntry = {
+  id: string;
+  game_id: string;
+  status: BacklogStatus;
+  game: { title: string; release_year: number } | null;
+};
+
 export default async function BacklogPage({ searchParams }: {
   searchParams: Promise<{ erro?: string | string[] }>;
 }) {
-  const supabase = await createSupabaseServerClient();
-  if (!supabase) redirect("/login");
-
-  const { data: { user }, error } = await supabase.auth.getUser();
-  if (error || !user) redirect("/login");
-
+  const session = await getAuthenticatedSupabase();
+  if (!session) redirect("/login");
   const { erro } = await searchParams;
+  const { data: entries, error } = await session.supabase.from("backlog_entries")
+    .select("id,game_id,status,game:games(title,release_year)")
+    .eq("user_id", session.user.id)
+    .order("created_at", { ascending: false }).order("id")
+    .overrideTypes<BacklogEntry[], { merge: false }>();
 
   return (
     <section className="panel">
-      <h1>Backlog</h1>
-      <p>Sessão ativa para {user.email}.</p>
+      <div className="backlog-header">
+        <div>
+          <h1>Backlog</h1>
+          <p>Sessão ativa para {session.user.email}.</p>
+        </div>
+        <form action={logout}>
+          <button className="secondary-button">Sair</button>
+        </form>
+      </div>
       {erro === "saida" && <p className="notice" role="alert">Não foi possível encerrar a sessão. Tente novamente.</p>}
-      <form action={logout}>
-        <button className="primary-link">Sair</button>
-      </form>
-      <p className="notice">
-        <strong>Em preparação.</strong> A lista e a organização dos jogos serão disponibilizadas nas próximas entregas.
-      </p>
-      <p>Status previstos</p>
-      <ul className="status-list">
-        <li>Quero Jogar</li>
-        <li>Jogando</li>
-        <li>Zerado</li>
-      </ul>
+      {error ? (
+        <p className="notice" role="alert">Não foi possível carregar o backlog. Recarregue a página para tentar novamente.</p>
+      ) : entries.length === 0 ? (
+        <p>Seu backlog está vazio. <Link href="/catalogo">Escolher um jogo no catálogo</Link></p>
+      ) : (
+        <ul className="backlog-list" aria-label="Jogos do backlog">
+          {entries.map((entry) => (
+            <li key={entry.id}>
+              <h2><Link href={`/jogos/${encodeURIComponent(entry.game_id)}`}>{entry.game?.title ?? entry.game_id}</Link></h2>
+              <p className="backlog-meta">
+                {entry.game && <span>{entry.game.release_year}</span>}
+                <strong>{statusLabels[entry.status]}</strong>
+              </p>
+              <BacklogEntryControls id={entry.id} status={entry.status} />
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

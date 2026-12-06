@@ -22,3 +22,11 @@ export async function createSupabaseServerClient({ writeCookies = false } = {}) 
     },
   });
 }
+
+export async function getAuthenticatedSupabase({ writeCookies = false } = {}) {
+  const supabase = await createSupabaseServerClient({ writeCookies });
+  if (!supabase) return null;
+
+  const { data: { user }, error } = await supabase.auth.getUser();
+  return error || !user ? null : { supabase, user };
+}

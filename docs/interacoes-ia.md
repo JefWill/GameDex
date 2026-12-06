@@ -238,3 +238,83 @@ um commit local e informe a branch, o commit e os resultados. CRUD,
 busca rápida via API e busca via Server Action ficam para as próximas
 entregas.
 ```
+
+## IA-005 · CRUD do backlog e Supabase hospedado · 06/12/2026
+
+**Ferramenta:** Codex.  
+**Resultado utilizado:** projeto Supabase dedicado, configuração local, CRUD do backlog e verificações no ambiente hospedado.  
+**Rastreabilidade:** [validação da entrega 4](requisitos.md#validação-da-entrega-4). O commit pode ser localizado com `git log -- docs/interacoes-ia.md`.
+
+### Prompt do usuário
+
+```text
+Continue o GameDex no diretório do projeto. Implemente a entrega 4
+(CRUD do backlog) e configure o Supabase hospedado para concluir
+as verificações pendentes das entregas anteriores.
+
+Já entrei no site do Supabase com a mesma conta que uso no ChatGPT.
+Autorizo usar o projeto Supabase dedicado ao GameDex ou criar um
+projeto dedicado com esse nome se ainda não existir e houver uma
+opção gratuita disponível. Autorizo aplicar as migrations nele,
+configurar o ambiente local e criar duas contas de demonstração
+para os testes. Se houver custo, ou se houver mais de um projeto
+possível, peça minha decisão antes de prosseguir nessa parte.
+
+1. Ponto de partida
+Confira o estado do Git. Leia README.md, docs/requisitos.md e
+docs/interacoes-ia.md. Crie a branch feat/entrega-4-crud-backlog
+a partir de c9ac901, da branch feat/entrega-3-catalogo-detalhes.
+Preserve a main e as evidências anteriores.
+
+2. Supabase hospedado
+Verifique se o conector vê o GameDex. Se precisar de autorização
+pelo navegador, indique a etapa exata que depende de mim. Use o
+conector ou a CLI conforme o acesso disponível.
+
+Antes de aplicar as migrations, confirme o projeto de destino e
+compare o histórico remoto com os arquivos em supabase/migrations.
+Aplique as migrations pendentes na ordem correta e confira os 15
+jogos pela Data API. Configure SUPABASE_URL e
+SUPABASE_PUBLISHABLE_KEY no .env.local. Mantenha credenciais fora
+do Git e do relatório. Prepare duas contas de demonstração.
+
+3. CRUD do backlog
+Implemente o fluxo de adicionar um jogo a partir do detalhe ou
+do catálogo, listar os itens em /backlog, alterar o status entre
+Quero Jogar, Jogando e Zerado e remover o item.
+
+Use Server Actions para as escritas. Valide sessão e dados no
+servidor e derive o dono pela sessão. Use a restrição de unicidade
+já existente: uma inclusão duplicada deve preservar o item e o
+status atual e exibir uma mensagem clara. Depois de uma mutação
+bem-sucedida, atualize a lista. Mostre estados de lista vazia,
+processamento e erro.
+
+Preserve a pré-geração dos detalhes públicos. A busca rápida via
+GET /api/jogos e a busca por título e ano via Server Action ficam
+para a entrega 5. As Actions de CRUD desta etapa não encerram R20.
+
+4. Verificações e registro
+Rode lint, typecheck e build. No navegador, teste login, logout,
+acesso sem sessão, adição, duplicidade, mudança pelos três status,
+remoção e persistência após recarregar.
+
+No Supabase hospedado, use as duas contas para verificar pela Data
+API que cada uma acessa os próprios registros e que uma conta
+não consegue ler, alterar ou excluir registros da outra, nem
+inserir em nome dela. Confira o estado final e remova os dados
+descartáveis dos testes. Repita no ambiente real uma busca do
+catálogo, o build com Celeste e Hades pré-gerados e a abertura de
+um jogo válido fora da lista de pré-geração.
+
+Se o acesso hospedado ficar bloqueado, avance com o CRUD e com
+as verificações locais. Identifique o ambiente de cada teste
+na matriz. Mantenha P01 e P04 parciais até verificá-los no ambiente
+real e informe exatamente o que ainda depende de autorização.
+
+Atualize README.md, docs/requisitos.md e docs/interacoes-ia.md.
+Registre este prompt, com caminhos locais redigidos. Faça um
+commit local e informe branch, commit, resultados e pendências.
+```
+
+O usuário confirmou a criação do projeto na única organização disponível, condicionada ao plano gratuito.
