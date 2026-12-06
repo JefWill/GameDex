@@ -1,0 +1,21 @@
+Route (app)                                 Size  First Load JS  Revalidate  Expire
+┌ ○ /                                      171 B         106 kB
+├ ○ /_not-found                            991 B         104 kB
+├ ƒ /backlog                               130 B         103 kB
+├ ƒ /catalogo                              171 B         106 kB
+├ ○ /catalogo/busca-rapida                 130 B         103 kB
+├ ● /jogos/[id]                          5.37 kB         112 kB          5m      1y
+├   ├ /jogos/celeste                                                     5m      1y
+├   └ /jogos/hades                                                       5m      1y
+└ ƒ /login                                 130 B         103 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/255-73938ce8a8eac1ad.js       46.6 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+  └ other shared chunks (total)          1.99 kB
+
+
+ƒ Middleware                             96.3 kB
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand

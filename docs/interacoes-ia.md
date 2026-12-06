@@ -177,3 +177,64 @@ Mantenha o escopo desta entrega. Buscas, detalhes de jogos e interface
 de CRUD permanecem para as próximas etapas. Ao terminar, informe a
 branch, o commit, as verificações executadas e o que segue pendente.
 ```
+
+## IA-004 · Catálogo e detalhes · 06/12/2026
+
+**Ferramenta:** Codex.  
+**Resultado utilizado:** busca de servidor com filtros na URL, detalhes com capa genérica, pré-geração de dois IDs e evidências de produção local.  
+**Rastreabilidade:** [validação da entrega 3](requisitos.md#validação-da-entrega-3). O commit local pode ser localizado com `git log -- docs/interacoes-ia.md`.
+
+### Prompt do usuário
+
+```text
+Implemente a entrega 3 do GameDex: catálogo com busca no servidor e
+página dinâmica de detalhes. Cubra as receitas R16, R17 e R21.
+
+Leia o README, docs/requisitos.md, docs/interacoes-ia.md e os enunciados
+das receitas 16, 17 e 21. Verifique o Git e crie a branch
+feat/entrega-3-catalogo-detalhes a partir do commit f890d61 da branch
+feat/entrega-2-banco-auth. Preserve a main e as evidências anteriores.
+
+1. Busca no catálogo
+Implemente /catalogo com busca por título e filtro opcional de ano.
+Mantenha o formulário em um layout aninhado próprio desse modo de
+busca. Use router.push para atualizar titulo e ano na URL. A página
+de servidor deve ler searchParams e consultar a tabela games.
+
+Preserve os campos ao recarregar, compartilhar a URL e usar
+voltar/avançar. Valide os filtros também no servidor e mostre estados
+distintos para nenhum resultado, entrada inválida e falha de consulta.
+
+Centralize a consulta e a normalização dos filtros em um módulo de
+servidor que possa ser reutilizado pelo Route Handler e pela Server
+Action da próxima entrega. Use a leitura pública do Supabase e os
+dados das migrations.
+
+2. Detalhes
+Ligue cada resultado à rota /jogos/[id]. Leia params na página e
+renderize título, ano, resumo e imagem com next/image. Use a imagem
+genérica local para jogos sem capa. Use notFound() quando o jogo não
+existir. Trate falha de consulta como erro de serviço.
+
+Use generateStaticParams para pré-gerar dois IDs do catálogo no build.
+Mantenha acessíveis os outros IDs válidos sob demanda. Use um cliente
+público sem sessão para essa leitura e documente a configuração do
+banco e dos dados exigida antes do build.
+
+3. Verificação e evidências
+Rode lint, typecheck e build. Em modo de produção com npm start,
+verifique uma busca compartilhada em outra aba, voltar/avançar,
+filtro sem resultados, um dos IDs pré-gerados, um ID válido fora
+da lista e um ID inexistente. Guarde a saída do build que evidencia
+a pré-geração.
+
+Identifique nas evidências se a consulta foi validada contra Supabase
+local, hospedado ou simulado. Mantenha P01 e P04 parciais enquanto os
+testes no ambiente hospedado estiverem pendentes. Se faltar um ambiente
+necessário, faça as verificações possíveis e liste as pendências.
+
+Atualize o README, a matriz de requisitos e o registro de IA. Faça
+um commit local e informe a branch, o commit e os resultados. CRUD,
+busca rápida via API e busca via Server Action ficam para as próximas
+entregas.
+```

@@ -1,7 +1,8 @@
 type AvisoDeBuscaProps = {
+  titulo?: string;
   mensagem: string;
 };
 
-export function AvisoDeBusca({ mensagem }: AvisoDeBuscaProps) {
-  return <p className="notice"><strong>Em preparação.</strong> {mensagem}</p>;
+export function AvisoDeBusca({ titulo = "Em preparação.", mensagem }: AvisoDeBuscaProps) {
+  return <p className="notice"><strong>{titulo}</strong> {mensagem}</p>;
 }

@@ -1,0 +1,88 @@
+import "server-only";
+import { createClient } from "@supabase/supabase-js";
+import { getSupabaseConfig } from "../../lib/supabase/config";
+
+const SAMPLE_GAME_IDS = ["celeste", "hades"];
+
+type CatalogFilterInput = { titulo?: unknown; ano?: unknown };
+type GameSummary = { id: string; title: string; release_year: number };
+type GameDetails = GameSummary & { summary: string; image_path: string | null };
+
+export function normalizeCatalogFilters(input: CatalogFilterInput) {
+  if ((input.titulo != null && typeof input.titulo !== "string") ||
+      (input.ano != null && typeof input.ano !== "string")) {
+    return { valid: false, message: "Informe apenas um título e um ano." } as const;
+  }
+
+  const title = input.titulo?.trim() ?? "";
+  const year = input.ano?.trim() ?? "";
+
+  if (title.length > 100 || title.includes("\0")) {
+    return { valid: false, message: "Use um título válido de até 100 caracteres." } as const;
+  }
+  if (year && (!/^\d{4}$/.test(year) || year === "0000")) {
+    return { valid: false, message: "Informe um ano válido com quatro algarismos." } as const;
+  }
+  if (year && !title) {
+    return { valid: false, message: "Informe um título para filtrar por ano." } as const;
+  }
+
+  return { valid: true, title, year: year ? Number(year) : null } as const;
+}
+
+function createPublicCatalogClient(request: typeof fetch) {
+  const config = getSupabaseConfig();
+  if (!config) {
+    throw new Error("Configure SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY para consultar o catálogo.");
+  }
+
+  return createClient(config.url, config.publishableKey, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    global: { fetch: request },
+  });
+}
+
+export async function searchGames(input: CatalogFilterInput) {
+  const filters = normalizeCatalogFilters(input);
+  if (!filters.valid) return { status: "invalid", message: filters.message } as const;
+
+  try {
+    const client = createPublicCatalogClient((input, init) => fetch(input, { ...init, cache: "no-store" }));
+    let query = client.from("games").select("id,title,release_year");
+
+    if (filters.title) {
+      // O operador imatch faz a busca parcial sem transformar a entrada em curingas.
+      const literalTitle = filters.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      query = query.filter("title", "imatch", literalTitle);
+    }
+    if (filters.year !== null) query = query.eq("release_year", filters.year);
+
+    const { data, error } = await query.order("title").order("id").limit(50).overrideTypes<GameSummary[]>();
+    if (error) return { status: "unavailable" } as const;
+
+    return { status: "ok", games: data } as const;
+  } catch {
+    return { status: "unavailable" } as const;
+  }
+}
+
+export async function getGame(id: string) {
+  const client = createPublicCatalogClient((input, init) => fetch(input, { ...init, next: { revalidate: 300 } }));
+  const { data, error } = await client.from("games")
+    .select("id,title,release_year,summary,image_path")
+    .eq("id", id)
+    .maybeSingle()
+    .overrideTypes<GameDetails>();
+
+  if (error) throw new Error("Não foi possível consultar os detalhes do jogo.");
+  return data;
+}
+
+export async function getSampleGameParams() {
+  return Promise.all(SAMPLE_GAME_IDS.map(async (id) => {
+    if (!await getGame(id)) {
+      throw new Error(`O jogo ${id} não está no catálogo. Aplique a migration de dados antes do build.`);
+    }
+    return { id };
+  }));
+}

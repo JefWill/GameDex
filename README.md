@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Abra [localhost:3000](http://localhost:3000). As páginas públicas podem ser abertas sem configuração do Supabase. Para entrar no backlog, configure o ambiente conforme os passos abaixo.
+Abra [localhost:3000](http://localhost:3000). Configure o Supabase para consultar o catálogo, abrir os detalhes ou entrar no backlog.
 
 ## Banco e autenticação
 
@@ -37,26 +37,30 @@ Em **Authentication → Users**, prepare duas contas de demonstração com ender
 
 ## Verificações
 
+Para executar `npm run build`, deixe a URL e a chave publicável disponíveis no ambiente do processo ou em `.env.local` e aplique as duas migrations na ordem acima. A tabela `games` deve estar acessível pela Data API e conter os IDs `celeste` e `hades`, usados na pré-geração. Mantenha a mesma configuração ao iniciar o servidor para atender buscas e detalhes sob demanda. Se um jogo tiver capa, use em `image_path` o caminho público de uma imagem local, por exemplo `/images/celeste.png`. O GameDex fornece uma capa genérica para os registros sem imagem.
+
 ```sh
 npm run lint
-npm run typecheck
 npm run build
+npm run typecheck
 ```
 
-Execute `npm start` depois do build para testar as rotas em modo de produção.
+Execute `npm start` depois do build para testar as rotas em modo de produção. Use `/catalogo?titulo=celeste&ano=2018` para conferir uma URL compartilhada. O filtro de título é parcial e ignora maiúsculas e minúsculas. O ano opcional faz uma correspondência exata. A página sem filtros lista até 50 jogos.
 
 ## Estado atual
 
-| Rota | Estado na entrega 2 |
+| Rota | Estado na entrega 3 |
 | --- | --- |
 | `/` | Apresentação e links para o catálogo e o backlog. |
-| `/catalogo` | Estrutura do catálogo, menu local e aviso sobre a futura busca por título e ano. |
+| `/catalogo` | Catálogo público, busca por título no servidor e filtro de ano na URL. |
 | `/catalogo/busca-rapida` | Página aninhada com aviso sobre a futura busca interativa. |
+| `/jogos/[id]` | Detalhes com ano, resumo e imagem. Celeste e Hades são pré-gerados. Os demais jogos são servidos sob demanda. |
 | `/login` | Formulário de e-mail e senha e mensagem para credenciais inválidas. |
 | `/backlog` | Rota protegida no servidor, encerramento de sessão e os três status previstos. |
 
-As buscas, os detalhes de jogos e a interface de CRUD seguem nas entregas posteriores.
+A busca rápida via API, a busca via Server Action e a interface de CRUD seguem nas entregas posteriores.
 
 - [Requisitos e evidências](docs/requisitos.md)
 - [Registro das interações com IA](docs/interacoes-ia.md)
 - [Resultados da validação local da entrega 1](docs/requisitos.md#validação-local-da-entrega-1)
+- [Resultados da validação da entrega 3](docs/requisitos.md#validação-da-entrega-3)

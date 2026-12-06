@@ -1,0 +1,33 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getGame, getSampleGameParams } from "../../../features/catalog/catalog";
+
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  return getSampleGameParams();
+}
+
+export default async function GameDetailsPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const game = await getGame(id);
+  if (!game) notFound();
+
+  return (
+    <article className="panel game-detail">
+      <Image
+        src={game.image_path || "/images/game-cover.png"}
+        alt={game.image_path ? `Capa de ${game.title}` : ""}
+        width={320}
+        height={400}
+      />
+      <div>
+        <h1>{game.title}</h1>
+        <p>Ano de lançamento {game.release_year}</p>
+        <p>{game.summary}</p>
+        <Link href="/catalogo">Voltar ao catálogo</Link>
+      </div>
+    </article>
+  );
+}
