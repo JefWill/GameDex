@@ -1,6 +1,6 @@
 # GameDex · Requisitos e evidências
 
-**Entregas 1 a 5 · 06/12/2026.** A coluna «Local da evidência» aponta para arquivos e verificações observadas ou identifica onde a evidência ainda deverá ser reunida. Issues e PRs ficam para quando houver um repositório remoto.
+**Entrega individual `v1.0.0` · 06/12/2026.** A coluna «Local da evidência» aponta para o código e os testes que sustentam cada requisito. Os registros das cinco etapas foram preservados.
 
 ## Receitas 13–21
 
@@ -25,7 +25,7 @@
 | P03 | Ao menos um CRUD | Adicionar um jogo em Quero Jogar, listar, mudar para Jogando e Zerado, remover e recarregar para confirmar. | Concluído | [Fluxo de CRUD no navegador com Supabase hospedado](#navegador-com-supabase-hospedado). |
 | P04 | Autenticação | Entrar, sair, testar o redirecionamento sem sessão e validar com duas contas que cada uma só acessa e altera os próprios itens. | Concluído | [Login e logout no navegador](#navegador-com-supabase-hospedado) e [isolamento com clientes autenticados na Data API hospedada](#isolamento-na-data-api-hospedada). |
 | P05 | Ao menos uma página ou funcionalidade | Pesquisar, abrir os detalhes e organizar um jogo no backlog. | Concluído | [Fluxo integrado no navegador com Supabase hospedado](#navegador-com-supabase-hospedado). |
-| P06 | Grupo, GitHub e evolução | Informar até três integrantes, link acessível do GitHub e evolução real em relação à semana anterior, vinculada a um commit ou tag. | Pendente | Futura resposta na plataforma da disciplina e histórico do repositório no GitHub. |
+| P06 | Grupo, GitHub e evolução | Informar até três integrantes, link acessível do GitHub e evolução real em relação à semana anterior, vinculada a um commit ou tag. | Parcial | [Autoria individual](../README.md), tag `v1.0.0` e [validação final](#validação-final). A situação da semana anterior deverá ser preenchida na resposta acadêmica. |
 | P07 | Registro das interações com IA | Abrir o link no README, conferir os prompts de planejamento e de implementação e identificar as entregas correspondentes. | Concluído | [README](../README.md) e [registro de interações](interacoes-ia.md). O prompt de planejamento foi comparado com o original, e os caminhos locais do prompt de implementação foram redigidos. |
 
 ## Validação local da entrega 1
@@ -151,3 +151,29 @@ No backlog autenticado, o Network mostrou `POST /backlog` com `Next-Action` e `F
 ### Regressão do CRUD e limpeza
 
 O mesmo resultado da busca permitiu adicionar Hades em Quero Jogar. O item foi alterado para Jogando e, após outra tentativa de adição, todos os seus campos permaneceram iguais. O status persistiu após recarregar. O teste removeu o item e comparou as listas com o estado inicial. As duas contas de demonstração e seus dados preexistentes foram preservados. O acesso direto ao backlog após sair redirecionou para `/login`.
+
+## Validação final
+
+### Integração
+
+A `main` avançou por fast-forward de `822b37a` para `3ac46c5` após a confirmação da ancestralidade dos cinco commits de implementação. O commit final registra a autoria e este roteiro, preservando o código, as migrations e as evidências das cinco entregas.
+
+### Lint, tipos e build
+
+`npm run lint`, `npm run typecheck` e `npm run build` terminaram com código `0` na `main`, com a configuração do Supabase hospedado. O Next.js pré-gerou `/jogos/celeste` e `/jogos/hades`. O build emitiu avisos do Webpack sobre a serialização do cache.
+
+### Catálogo e detalhes
+
+Em Chrome `158.0.8127.108`, com `npm start` local e o catálogo hospedado, a busca por `cElEs` e `2018` retornou Celeste. O resultado abriu os detalhes com a imagem carregada. Portal 2 abriu sob demanda com HTTP `200` e um ID inexistente retornou HTTP `404`.
+
+### Autenticação e backlog
+
+O Chrome confirmou o redirecionamento sem sessão, o login, a adição a partir dos resultados do backlog, a alteração para Jogando e a persistência após recarregar. A duplicidade preservou todos os campos do registro. O teste removeu o item descartável, comparou as listas com o estado inicial e confirmou o logout e o redirecionamento no acesso seguinte. As duas contas de demonstração foram preservadas.
+
+### Buscas via GET e Server Action
+
+O Chrome registrou `GET /api/jogos` com resultado e com lista vazia, além de `400` para filtros inválidos. A falha injetada localmente retornou `503`, e a busca voltou a aceitar envios depois dela e de uma falha de conexão simulada. O `POST /backlog` da Server Action foi observado com `FormData`, resultados válidos, lista vazia e mensagens para entrada inválida e falha controlada. As [capturas da entrega 5](evidencias/entrega-5-network.txt) preservam exemplos desses dois fluxos.
+
+### Revisão para publicação
+
+Os arquivos de configuração em uso e as credenciais de demonstração ficam em arquivos de ambiente ignorados. O repositório inclui `.env.example` com valores fictícios, instruções no [README](../README.md), [migrations](../supabase/migrations) e o [registro de IA](interacoes-ia.md). A revisão de publicação verificou os arquivos, as mensagens de commit, a tag e os registros de rede em busca de credenciais e configurações locais.

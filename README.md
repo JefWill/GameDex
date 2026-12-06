@@ -1,6 +1,6 @@
 # GameDex
 
-Projeto final da Unidade 3 de Programação Web. O GameDex terá um catálogo público de jogos e um backlog privado com os status **Quero Jogar**, **Jogando** e **Zerado**.
+Projeto individual de Jefferson Willame Sena de Medeiros para a Unidade 3 de Programação Web. O GameDex reúne um catálogo público de jogos e um backlog privado com os status **Quero Jogar**, **Jogando** e **Zerado**.
 
 ## Rodar localmente
 
@@ -50,7 +50,7 @@ Execute `npm start` depois do build para testar as rotas em modo de produção. 
 
 ## Estado atual
 
-| Rota | Estado na entrega 5 |
+| Rota | Funcionalidade em `v1.0.0` |
 | --- | --- |
 | `/` | Apresentação e links para o catálogo e o backlog. |
 | `/catalogo` | Catálogo público, busca por título no servidor e filtro de ano na URL. |
@@ -74,3 +74,4 @@ Ao pesquisar em **Buscar para adicionar**, o formulário autenticado envia um `P
 - [Resultados da validação da entrega 3](docs/requisitos.md#validação-da-entrega-3)
 - [Resultados da validação da entrega 4](docs/requisitos.md#validação-da-entrega-4)
 - [Resultados da validação da entrega 5](docs/requisitos.md#validação-da-entrega-5)
+- [Validação final da versão `v1.0.0`](docs/requisitos.md#validação-final)

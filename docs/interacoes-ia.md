@@ -376,3 +376,64 @@ evidências verificadas. Faça um commit local. Informe branch,
 commit, resultados e pendências. Mantenha a publicação no GitHub
 para a etapa de integração e entrega.
 ```
+
+## IA-007 · Integração e entrega individual · 06/12/2026
+
+**Ferramenta:** Codex.  
+**Resultado utilizado:** integração das cinco entregas, validação da versão final, revisão para publicação e preparação da resposta acadêmica.  
+**Rastreabilidade:** [validação final](requisitos.md#validação-final) e tag `v1.0.0`.
+
+### Prompt do usuário
+
+```text
+Finalize a entrega individual do GameDex para a Unidade 3 de
+Programação Web.
+
+Nome completo: Jefferson Willame Sena de Medeiros
+Repositório GitHub: GameDex
+Visibilidade autorizada: PÚBLICO
+
+Autorizo criar o repositório com essa visibilidade, configurar o
+remoto e enviar a main e a tag v1.0.0. Se o nome já estiver em uso,
+confirme que o repositório existente pertence ao GameDex antes de
+usá-lo. Se houver dúvida sobre a conta, a visibilidade ou o destino,
+avance com a integração local e pare antes de publicar.
+
+1. Integração
+Confira o status e o histórico. Os pontos esperados são main em
+822b37a e feat/entrega-5-buscas em 3ac46c5. Confirme que 3ac46c5
+contém as entregas anteriores e que a main é ancestral. Se for o
+caso, integre com fast-forward. Preserve o histórico e as evidências.
+
+2. Validação final
+Na main integrada, rode lint, typecheck e build com o Supabase
+hospedado. Rode npm start e confira login, catálogo, detalhe,
+adição ao backlog, alteração de status, recarga, remoção e logout.
+Confira a busca rápida via GET e a busca do backlog via Server
+Action. Remova os itens descartáveis criados no teste.
+
+Revise a matriz de R13 a R21 e os requisitos do professor. Aponte
+para as evidências existentes e registre as verificações finais.
+Registre este prompt em docs/interacoes-ia.md e confirme que o
+README aponta para esse arquivo e explica como executar o app.
+
+3. Publicação
+Antes do push, confira os arquivos versionados, as evidências e o
+histórico que será enviado. Verifique se credenciais, cookies,
+tokens e arquivos locais de configuração estão fora da publicação.
+Se encontrar um segredo versionado, interrompa o push e informe
+apenas o arquivo e o tipo de dado.
+
+Faça o commit final, crie a tag v1.0.0 e publique a main e a tag
+no repositório autorizado. Confirme no GitHub que ambas apontam
+para a versão esperada e que o README e a documentação aparecem.
+Se o repositório for privado, informe se o acesso do professor
+está confirmado ou ainda depende de convite.
+
+4. Resposta para a plataforma
+Entregue o link real do GitHub, meu nome completo como único
+integrante e um parágrafo em primeira pessoa descrevendo a
+evolução em relação à semana anterior. Use as entregas e os testes
+registrados. Se o estado da semana anterior não estiver documentado,
+deixe esse trecho indicado para eu completar.
+```
