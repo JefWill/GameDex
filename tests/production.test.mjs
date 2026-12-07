@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
+import { cp, mkdtemp, rm } from "node:fs/promises";
 import { createServer } from "node:http";
+import { basename, join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
 
@@ -49,8 +51,14 @@ const fixture = createServer(handleCatalog);
 let application;
 let base;
 let runtimeLogs = "";
+let testProject;
 
 before(async () => {
+  const root = resolve(".");
+  testProject = await mkdtemp(join(root, ".next-test-"));
+  const projectFiles = ["src", "public", "scripts", "package.json", "tsconfig.json", "eslint.config.mjs"];
+  await Promise.all(projectFiles.map((file) => cp(join(root, file), join(testProject, file), { recursive: true })));
+
   const fixturePort = await listen(fixture);
   const env = {
     ...process.env,
@@ -59,7 +67,7 @@ before(async () => {
     GAMEDEX_GAME_TYPES: "1",
     NEXT_TELEMETRY_DISABLED: "1",
   };
-  const build = spawn(process.execPath, ["scripts/next.mjs", "build"], { env, stdio: "inherit" });
+  const build = spawn(process.execPath, ["scripts/next.mjs", "build"], { cwd: testProject, env, stdio: "inherit" });
   const [buildCode] = await once(build, "exit");
   assert.equal(buildCode, 0);
 
@@ -67,7 +75,10 @@ before(async () => {
   const port = await listen(reservation);
   await new Promise((resolve) => reservation.close(resolve));
   base = `http://127.0.0.1:${port}`;
-  application = spawn(process.execPath, ["scripts/next.mjs", "start", "--hostname", "127.0.0.1", "--port", String(port)], { env });
+  application = spawn(process.execPath, ["scripts/next.mjs", "start", "--hostname", "127.0.0.1", "--port", String(port)], {
+    cwd: testProject,
+    env,
+  });
   application.stdout.on("data", (chunk) => { runtimeLogs += chunk; });
   application.stderr.on("data", (chunk) => { runtimeLogs += chunk; });
   for (let attempt = 0; attempt < 100; attempt++) {
@@ -87,6 +98,9 @@ after(async () => {
   }
   fixture.closeAllConnections();
   await new Promise((resolve) => fixture.close(resolve));
+  if (testProject && basename(testProject).startsWith(".next-test-")) {
+    await rm(testProject, { recursive: true, force: true, maxRetries: 3, retryDelay: 150 });
+  }
 });
 
 test("canonicaliza detalhes e responde 404 para formatos inválidos", async () => {
