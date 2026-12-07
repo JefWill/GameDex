@@ -38,3 +38,24 @@ O histórico verificado pelo conector continha 20261206205100 e
 dry-run direcionado por referência não conseguiu conexão IPv6 direta.
 As migrations de tipo e capas não foram aplicadas nesta sessão de
 validação. Os testes com tipo e capas usaram ambiente local simulado.
+
+Publicação após autenticação nas CLIs
+Dry-run no projeto GameDex:
+  20261207094923_add_game_type.sql
+  20261207173336_add_official_game_covers.sql
+As duas migrations foram aplicadas. O histórico remoto confirmou as
+quatro migrations. A Data API pública retornou 15 jogos com tipos e
+caminhos de capa. O filtro Plataforma retornou três jogos.
+
+Vercel: Production, READY, região gru1.
+URL pública: https://gamedex-five.vercel.app
+Código publicado: 24ffd54820a0954540de64d1e7160d3f8b4c1dbf (v1.1.0).
+HTTP público: os 15 arquivos JPEG e o detalhe de Portal 2 retornaram
+200, a URL de Celeste em maiúsculas redirecionou com 308 e o ID
+malformado retornou 404.
+Chrome a 1280 e 375 px: login, cadastro renderizado, início, duas
+buscas, filtro por tipo, GET da API, POST da Server Action, detalhe,
+adição, três status, recarga, remoção e logout passaram sem rolagem
+horizontal. A conta B não leu nem alterou o item descartável de A.
+Os seis jogos da conta A e seus status foram preservados. O e-mail de
+confirmação de cadastro ficou fora do teste.
