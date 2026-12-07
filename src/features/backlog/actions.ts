@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getAuthenticatedSupabase } from "../../lib/supabase/server";
+import { authUnavailableMessage } from "../../lib/supabase/config";
 import { isGameId } from "../catalog/game-id";
 import { type BacklogActionResult, isBacklogEntryId, isBacklogStatus } from "./model";
 
@@ -11,7 +12,8 @@ export async function addBacklogGame(_: BacklogActionResult | null, formData: Fo
   if (!isGameId(gameId)) return { status: "error", message: "Jogo inválido." };
 
   const session = await getAuthenticatedSupabase({ writeCookies: true });
-  if (!session) redirect(`/login?jogo=${encodeURIComponent(gameId)}`);
+  if (session.status === "anonymous") redirect(`/login?jogo=${encodeURIComponent(gameId)}`);
+  if (session.status === "unavailable") return { status: "error", message: authUnavailableMessage };
 
   const { error } = await session.supabase.from("backlog_entries")
     .insert({ user_id: session.user.id, game_id: gameId });
@@ -26,9 +28,10 @@ export async function addBacklogGame(_: BacklogActionResult | null, formData: Fo
   return { status: "success", message: "Jogo adicionado ao backlog como Quero Jogar." };
 }
 
-export async function updateBacklogStatus(_: BacklogActionResult | null, formData: FormData): Promise<BacklogActionResult> {
+export async function updateBacklogStatus(formData: FormData): Promise<BacklogActionResult> {
   const session = await getAuthenticatedSupabase({ writeCookies: true });
-  if (!session) redirect("/login");
+  if (session.status === "anonymous") redirect("/login");
+  if (session.status === "unavailable") return { status: "error", message: authUnavailableMessage };
 
   const entryId = formData.get("item");
   const status = formData.get("status");
@@ -46,9 +49,10 @@ export async function updateBacklogStatus(_: BacklogActionResult | null, formDat
   return { status: "success", message: "Status atualizado." };
 }
 
-export async function removeBacklogGame(_: BacklogActionResult | null, formData: FormData): Promise<BacklogActionResult> {
+export async function removeBacklogGame(formData: FormData): Promise<BacklogActionResult> {
   const session = await getAuthenticatedSupabase({ writeCookies: true });
-  if (!session) redirect("/login");
+  if (session.status === "anonymous") redirect("/login");
+  if (session.status === "unavailable") return { status: "error", message: authUnavailableMessage };
 
   const entryId = formData.get("item");
   if (!isBacklogEntryId(entryId)) return { status: "error", message: "Item inválido." };

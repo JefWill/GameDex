@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { SessionMenu } from "../features/auth/session-menu";
+import { SiteHeader } from "../features/navigation/site-header";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,17 +13,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <body>
-        <header className="site-header">
-          <div className="container header-content">
-            <Link className="brand" href="/">GameDex</Link>
-            <nav aria-label="Navegação principal">
-              <Link href="/">Início</Link>
-              <Link href="/catalogo">Catálogo</Link>
-              <Link href="/backlog">Backlog</Link>
-            </nav>
-          </div>
-        </header>
+        <SiteHeader><SessionMenu /></SiteHeader>
         <main className="container page">{children}</main>
+        <footer className="container site-footer">
+          Capas: direitos dos respectivos desenvolvedores e editoras.
+        </footer>
       </body>
     </html>
   );

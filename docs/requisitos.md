@@ -7,11 +7,11 @@
 | ID | Requisito | Critério de aceite | Estado | Local da evidência |
 | --- | --- | --- | --- | --- |
 | R13 | Primeiro app com App Router | Abrir `/` e `/catalogo` e conferir as páginas com JSX e export padrão, definidas por pastas. | Concluído | [Home](../src/app/page.tsx), [catálogo](<../src/app/catalogo/(consulta-url)/page.tsx>) e [teste no Chrome da entrega 1](#navegação-local). |
-| R14 | Páginas aninhadas, componente compartilhado e props | Abrir `/catalogo` e `/catalogo/busca-rapida` e verificar que o mesmo componente, exportado pelo nome, apresenta mensagens distintas recebidas por props desestruturadas. | Concluído na fundação | [Componente](../src/features/catalog/aviso-de-busca.tsx), [catálogo](<../src/app/catalogo/(consulta-url)/page.tsx>), [busca rápida](../src/app/catalogo/busca-rapida/page.tsx) e [teste no Chrome da entrega 1](#navegação-local). O catálogo reutiliza o componente nos estados de vazio e erro. |
+| R14 | Páginas aninhadas, componente compartilhado e props | Conferir mensagens distintas nas duas buscas e abrir a busca rápida no catálogo. | Verificado na revisão | [Aviso compartilhado](../src/features/catalog/aviso-de-busca.tsx), [layout pai](<../src/app/catalogo/(consulta-url)/layout.tsx>), [subpágina reutilizada](../src/app/catalogo/busca-rapida/page.tsx) e [teste de revisão](#revisão-após-a-entrega). |
 | R15 | Layouts e navegação | Navegar por `Link` entre home e catálogo e entre os dois modos de busca. Verificar que o menu global aparece em todas as rotas, o menu local só aparece no catálogo e ambos os layouts renderizam `children`. | Concluído | [Layout raiz](../src/app/layout.tsx), [layout do catálogo](../src/app/catalogo/layout.tsx) e [teste no Chrome](#navegação-local). |
-| R16 | Busca no servidor | Aguardar `searchParams`, pesquisar por título e ano e distinguir resultado, lista vazia, filtros inválidos e falha. | Verificado | [Teste da busca no Supabase hospedado](#navegador-com-supabase-hospedado) e [testes de vazio, entrada inválida e serviço indisponível na Data API simulada](#r16--busca-no-servidor). |
+| R16 | Busca no servidor | Aguardar `searchParams`, pesquisar por título, ano e tipo, exibir título, ano e capa e distinguir vazio, filtro inválido e falha. | Busca e capa verificadas. Tipo verificado localmente, com ativação hospedada pendente. | [Busca no Supabase hospedado](#navegador-com-supabase-hospedado), [filtro e capa na revisão](#receitas-r16-e-r18) e [testes de falha e vazio](#r16--busca-no-servidor). |
 | R17 | Formulário GET e URL | Enviar título e ano com Enter, atualizar a URL via `router.push`, preservar o formulário no layout e repetir a pesquisa via URL, voltar e avançar. | Verificado em produção local | [Formulário](../src/features/catalog/catalog-search-form.tsx), [layout aninhado](<../src/app/catalogo/(consulta-url)/layout.tsx>) e [evidência R17](#r17--formulário-e-histórico). |
-| R18 | Busca no navegador com `useState` | Controlar campos e resultados com `useState`, enviar via `onSubmit`, bloquear o botão durante a consulta e reativá-lo em `finally`, inclusive em caso de erro. | Verificado | [Componente cliente](../src/features/catalog/quick-search.tsx) e [evidência no Chrome](#r18--busca-rápida). |
+| R18 | Busca no navegador com `useState` | Controlar campos e resultados com `useState`, enviar via `onSubmit`, reativar o botão em `finally` e mostrar os resultados em tabela. | Verificado | [Componente cliente](../src/features/catalog/quick-search.tsx), [estados e recuperação](#r18--busca-rápida) e [tabela na revisão](#receitas-r16-e-r18). |
 | R19 | API própria com Route Handler | Conferir o `GET /api/jogos` na aba Network, o JSON consumido por `fetch`, `200` com ou sem resultados, `400` para filtro inválido e `503` quando o catálogo estiver indisponível. | Verificado | [Route Handler](../src/app/api/jogos/route.ts), [consulta e validação](../src/features/catalog/catalog.ts) e [captura Network](evidencias/entrega-5-network.txt). |
 | R20 | Busca com Server Actions | Validar `FormData` em uma função assíncrona de um módulo `'use server'`, mostrar sucesso, vazio e ano inválido e observar o POST na aba Network. | Verificado | [Server Action de busca](../src/features/backlog/search-action.ts), [formulário do backlog](../src/features/backlog/search-form.tsx) e [captura dos POSTs da busca](evidencias/entrega-5-network.txt). |
 | R21 | Rotas dinâmicas e geração estática | Usar `await params`, `next/image`, `generateStaticParams` e `notFound()`. Conferir dois IDs pré-gerados no build, um ID válido sob demanda e um ID inexistente com `404` após `npm start`. | Verificado | [Build com Supabase hospedado](evidencias/entrega-4-build-hospedado.txt), [Portal 2 sob demanda com Supabase hospedado](#navegador-com-supabase-hospedado) e [imagem, HTTP 404 e erro do serviço na Data API simulada](#r21--pré-geração-e-detalhes). |
@@ -25,7 +25,7 @@
 | P03 | Ao menos um CRUD | Adicionar um jogo em Quero Jogar, listar, mudar para Jogando e Zerado, remover e recarregar para confirmar. | Concluído | [Fluxo de CRUD no navegador com Supabase hospedado](#navegador-com-supabase-hospedado). |
 | P04 | Autenticação | Entrar, sair, testar o redirecionamento sem sessão e validar com duas contas que cada uma só acessa e altera os próprios itens. | Concluído | [Login e logout no navegador](#navegador-com-supabase-hospedado) e [isolamento com clientes autenticados na Data API hospedada](#isolamento-na-data-api-hospedada). |
 | P05 | Ao menos uma página ou funcionalidade | Pesquisar, abrir os detalhes e organizar um jogo no backlog. | Concluído | [Fluxo integrado no navegador com Supabase hospedado](#navegador-com-supabase-hospedado). |
-| P06 | Grupo, GitHub e evolução | Informar até três integrantes, link acessível do GitHub e evolução real em relação à semana anterior, vinculada a um commit ou tag. | Parcial | [Autoria individual](../README.md), tag `v1.0.0` e [validação final](#validação-final). A situação da semana anterior deverá ser preenchida na resposta acadêmica. |
+| P06 | Grupo, GitHub e evolução | Informar até três integrantes, link acessível do GitHub e evolução real em relação à semana anterior, vinculada a um commit ou tag. | Parcial | [Autoria individual](../README.md), [tag pública `v1.0.0`](https://github.com/JefWill/GameDex/tree/v1.0.0) e [validação final](#validação-final). A situação da semana anterior ainda depende do autor. |
 | P07 | Registro das interações com IA | Abrir o link no README, conferir os prompts de planejamento e de implementação e identificar as entregas correspondentes. | Concluído | [README](../README.md) e [registro de interações](interacoes-ia.md). O prompt de planejamento foi comparado com o original, e os caminhos locais do prompt de implementação foram redigidos. |
 
 ## Validação local da entrega 1
@@ -177,3 +177,80 @@ O Chrome registrou `GET /api/jogos` com resultado e com lista vazia, além de `4
 ### Revisão para publicação
 
 Os arquivos de configuração em uso e as credenciais de demonstração ficam em arquivos de ambiente ignorados. O repositório inclui `.env.example` com valores fictícios, instruções no [README](../README.md), [migrations](../supabase/migrations) e o [registro de IA](interacoes-ia.md). A revisão de publicação verificou os arquivos, as mensagens de commit, a tag e os registros de rede em busca de credenciais e configurações locais.
+
+## Revisão após a entrega
+
+Em 07/12/2026, a branch `fix/revisao-gamedex` partiu da `main` em `f070c8f`. Lint, typecheck e build passaram em cada commit de implementação. O build de verificação consultou o catálogo hospedado em modo de leitura. Os cenários de falha, sessão e remoção foram exercitados com uma Data API e um Auth simulados em loopback, no servidor de produção e no Chrome.
+
+| Verificação | Resultado observado |
+| --- | --- |
+| R14 | As duas páginas exibiram avisos diferentes com o componente compartilhado. O catálogo também abriu a subpágina de busca rápida no próprio layout. |
+| Itens 1 e 6 | Com o relógio do servidor avançado em 310 segundos, a URL em maiúsculas retornou `308`, manteve a query e o detalhe canônico retornou `200` após reiniciar. Os IDs malformado e excessivo retornaram `404` sem erro no log do cache. |
+| Item 2 | A falha forçada de um jogo sob demanda retornou `500` em português. A mesma URL voltou a responder `200` assim que o catálogo simulado se recuperou. |
+| Item 3 | Sem sessão, houve redirecionamento para login. Com sessão, o login redirecionou para backlog ou detalhes. Auth `503` exibiu aviso na rota privada. |
+| Item 4 | Cancelar manteve o item. Confirmar removeu o último item e mostrou a confirmação sobre a lista vazia. |
+| Item 5 | Houve uma única tentativa com upstream `503`. A consulta sem resposta retornou `503` em 4.023 ms no teste final, com limite de quatro segundos na chamada ao catálogo. |
+
+### Receitas R16 e R18
+
+A consulta somente leitura pela Data API hospedada retornou Celeste em 2018 com a coluna `image_path`. O Chrome carregou a capa genérica no catálogo e mostrou a busca rápida em tabela, sem rolagem horizontal a 375 px. O filtro de tipo foi exercitado pela URL com uma Data API simulada. Em PostgreSQL descartável, a nova migration classificou os 15 jogos, rejeitou um tipo inválido e a consulta anônima por título, ano e tipo retornou Celeste.
+
+A [nova migration](../supabase/migrations/20261207094923_add_game_type.sql) continua pendente no Supabase hospedado. Depois de aplicada com autorização, `GAMEDEX_GAME_TYPES=1` habilita o filtro. A avaliação acadêmica da adaptação de filmes para jogos segue a cargo do professor.
+
+### Verificações complementares
+
+- No Chrome com Supabase simulado, a URL de login ficou sem dados de formulário após um erro, o e-mail permaneceu no campo e a senha foi limpa. O título do jogo e o 404 em português foram exibidos.
+- O POST da busca por Server Action retornou Tunic para 2022 e lista vazia para 2000. O filtro de status, a ação de logout no cabeçalho e o estado mínimo retornado pelo endpoint de sessão foram verificados.
+- Os três [testes automatizados](../tests/production.test.mjs) passaram localmente. O [workflow](../.github/workflows/validate.yml) roda com uma Data API simulada. A execução no GitHub depende da publicação da branch.
+- `npm audit` registrou zero vulnerabilidades após a atualização do PostCSS para `8.5.34` sob o Next.js `15.5.29`.
+
+### Pontos pendentes
+
+A configuração do cadastro público fica a cargo do dono do Supabase. A [configuração local do Dependabot](../.github/dependabot.yml) prepara o npm para atualizações de segurança. A ativação dessas atualizações é feita nas configurações do repositório no GitHub. Capas oficiais e indicadores dedicados de carregamento nas rotas privadas e de detalhes ficam para outra revisão. O catálogo por URL ganhou um indicador próprio.
+
+## Verificação das pendências
+
+Em 07/12/2026, a revisão continuou a partir de `835a0e6` em `fix/revisao-gamedex`. Os testes de navegador usaram o servidor de produção local com Auth e Data API simulados.
+
+| Itens | Resultado observado | Local da evidência |
+| --- | --- | --- |
+| 1 a 3 · Backlog | Alterar e remover exibiram um único aviso da última mutação, com e sem filtro. A URL manteve o filtro quando o jogo saiu da lista e quando ela ficou vazia. Cancelar a remoção manteve o item. | Chrome e [avisos compartilhados pelas ações](../src/features/backlog/forms.tsx). |
+| 4 · Build da suíte | O identificador do build principal, o HTML pré-gerado de Celeste, `tsconfig.json` e `next-env.d.ts` tiveram os mesmos hashes antes e depois da suíte. O `npm start` subsequente serviu o resumo de Celeste do catálogo hospedado. | [Suíte de produção](../tests/production.test.mjs). |
+| 5 · Telas de erro | IDs malformados retornaram `404` com `no-store` e sem erros de gravação de cache. Falha no catálogo devolveu `500` e o jogo voltou a abrir com `200` após a recuperação. No Chrome, as duas telas exibiram o tema escuro, o menu e um link funcional para o catálogo. | [Testes HTTP](../tests/production.test.mjs), [tela 404](../src/pages/jogo-nao-encontrado.tsx) e [tela 500](../src/pages/500.tsx). |
+| 6 · R14 | Com o bloco de busca rápida aberto, o catálogo manteve um único `h1`. Na rota dedicada, o título «Busca rápida» e o aviso ficaram visíveis. | Chrome, [layout do catálogo](<../src/app/catalogo/(consulta-url)/layout.tsx>) e [layout da busca rápida](../src/app/catalogo/busca-rapida/layout.tsx). |
+| Menu de sessão | O menu permaneceu visível durante uma navegação com a resposta de `/api/sessao` retida. Após sair, os controles sumiram e o endpoint confirmou sessão anônima. | Chrome e [menu de sessão](../src/features/auth/session-menu.tsx). |
+
+`npm run lint`, `npm run typecheck`, `npm test` (três testes) e `npm run build` após a suíte passaram. O build final pré-gerou Celeste e Hades.
+
+Continuam pendentes a aplicação hospedada da migration de tipos e a ativação do filtro, a publicação da branch, a decisão sobre cadastro público e a ativação do Dependabot no GitHub. O teste desta revisão usou acesso somente de leitura ao catálogo hospedado.
+
+## Avisos, capas e preparação de publicação
+
+| Melhoria | Resultado observado | Evidência |
+| --- | --- | --- |
+| Aviso do backlog | Em Chrome a 1280 × 768 e 375 × 768, a faixa apareceu ao adicionar o último de oito resultados e deixou o botão acima dela. O resultado substituiu o anterior, os dois elementos para anúncios permaneceram montados e erros usaram `role="alert"`. Alterar e remover preservaram a URL com filtro. Nos detalhes, a confirmação apareceu junto do botão. O teste usou Auth e Data API simulados. | [Componente do aviso](../src/features/backlog/forms.tsx) e [estilos](../src/app/globals.css). |
+| Capas | As 15 imagens pesquisadas responderam `200` como JPEG no CDN oficial da Steam. Esta verificação cobre a disponibilidade das fontes. | [Lista de jogos e fontes](capas.md). |
+| Supabase hospedado | A leitura do histórico retornou apenas as duas migrations iniciais. A migration de tipos segue pendente. | [Migrations locais](../supabase/migrations). |
+| Rotas para publicação | Em modo de produção local com o catálogo hospedado, home, catálogo, busca rápida, `GET /api/jogos` e detalhes de Celeste e Portal 2 responderam `200`. `/jogos/CELESTE` redirecionou com `308`, o ID malformado retornou `404` e o backlog sem sessão redirecionou para o login. | Verificação HTTP local. |
+
+`npm run lint`, `npm run typecheck`, os três testes de `npm test` e `npm run build` passaram com Next.js 15.5.29. O build pré-gerou Celeste e Hades. A preparação da Vercel usa a raiz do repositório, Node.js 24.x e funções em São Paulo. O autor decidiu manter aberto o cadastro público. O endereço publicado e o fluxo com conta real ficam para a validação de publicação. [Configuração](../vercel.json) e [instruções](../README.md#publicação-na-vercel).
+
+## Integração das capas oficiais
+
+- **Migration.** PostgreSQL descartável aplicou as quatro migrations em ordem. A role `anon` leu os 15 caminhos para arquivos JPEG locais. Um registro adicional manteve `image_path` vazio. Cada arquivo copiado correspondeu ao JPEG original de 600 × 900 px. [Migration](../supabase/migrations/20261207173336_add_official_game_covers.sql).
+- **R16, R18 e R21.** Em produção local com Data API simulada, o Chrome carregou as 15 capas e a capa genérica na lista, na busca rápida em tabela e nos detalhes a 1280 × 768 e 375 × 768. Foram verificadas a proporção das imagens, a descrição das capas nos detalhes e a presença do crédito no rodapé. [Origem das capas](capas.md).
+- **Build.** Lint, typecheck, os três testes de `npm test` e `npm run build` passaram. O build final pré-gerou Celeste e Hades com acesso somente de leitura ao catálogo hospedado.
+- **Publicação.** A aplicação hospedada da migration continua pendente. Os arquivos devem estar no app publicado antes de o banco passar a referenciá-los. [Ordem de publicação](../README.md#publicação-na-vercel).
+
+## Validação para apresentação
+
+| Verificação | Resultado observado |
+| --- | --- |
+| Cadastro e acesso inicial | O teste automatizado conferiu o redirecionamento de visitantes para login e a rota de cadastro. No Chrome, login e cadastro couberam no cartão em desktop e em 375 px. O envio de e-mail real ficou fora desta verificação. |
+| R16, R17, R18, R19, R20 e R21 | O servidor de produção local com Supabase hospedado confirmou buscas, GET da API, POST da Server Action e detalhes a 1280 e 375 px. O build preservou Celeste e Hades pré-gerados. |
+| P03 e P04 | As duas larguras passaram por login, adição, mudança de status, recarga, remoção do item descartável e logout. A conta B recebeu listas vazias ao tentar ler e alterar o item de A, que permaneceu intacto. |
+| Capas e tipo em ambiente local | O Chrome conferiu a grade de duas e quatro colunas, as 15 capas e a genérica, o filtro por tipo, o rótulo nos cartões e o foco por teclado. O teste usou PostgreSQL descartável e Data API simulada. |
+| Conta demo principal | O banco hospedado confirmou seis jogos, dois em cada status. |
+| Banco hospedado | O histórico remoto mostrou as duas migrations iniciais. A aplicação de capas e tipos aguarda o dry-run autenticado da CLI. |
+
+Lint, checagem de tipos, os quatro testes automatizados e build passaram. O [registro de validação](evidencias/apresentacao-validacao.txt) indica o ambiente de cada verificação. O [roteiro](roteiro-apresentacao.md) cobre as receitas 13 a 21 e inclui o plano B local.

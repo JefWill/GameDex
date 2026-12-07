@@ -1,9 +1,17 @@
-export type GameSummary = { id: string; title: string; release_year: number };
+import type { GameType } from "./game-types";
+
+export type GameSummary = {
+  id: string;
+  title: string;
+  release_year: number;
+  image_path: string | null;
+  game_type?: GameType | null;
+};
 
 export type CatalogSearchResult =
   | { status: "ok"; games: GameSummary[] }
   | { status: "invalid"; message: string }
-  | { status: "unavailable" };
+  | { status: "unavailable"; message?: string };
 
 export type CatalogApiResponse = { jogos: GameSummary[] } | { erro: string };
 

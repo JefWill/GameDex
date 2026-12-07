@@ -1,0 +1,40 @@
+GameDex — validação para apresentação, 07/12/2026
+
+Cadastro e acesso inicial: alterações revisadas e registradas em 7ac2be5.
+Telas de apresentação, ícone e teste de filtro por tipo: 9ad30bb.
+
+Comandos locais
+npm run lint: código 0.
+npm run typecheck: código 0.
+npm test: 4 testes passaram com Data API simulada.
+npm run build: código 0, Next.js 15.5.29, pré-geração de Celeste e Hades.
+
+Chrome em produção local, Supabase hospedado
+1280 px e 375 px: início sem sessão redirecionou para login; cadastro
+renderizado, sem envio de e-mail; login com conta demo; início com capas;
+busca por título e ano; busca rápida em tabela com GET /api/jogos;
+detalhes; adição de item descartável; mudança pelos três status;
+persistência após recarregar; POST da busca por Server Action; remoção
+do item descartável; logout e redirecionamento sem sessão. As telas
+verificadas couberam na largura da janela.
+
+Isolamento no Supabase hospedado
+A conta demo A viu o próprio item. A conta B tentou ler e atualizar
+o identificador do item em Data API autenticada e obteve lista vazia.
+A conta A confirmou que o item continuava em Quero Jogar antes de seguir
+com o teste. Os itens usados na verificação foram removidos.
+A conta A ficou com seis jogos para a apresentação, dois em Quero
+Jogar, dois em Jogando e dois em Zerado.
+
+Chrome com PostgreSQL descartável e Data API simulada
+1280 × 768 e 375 × 768: conferidas 15 capas oficiais e a capa genérica na
+grade 2:3, na tabela de busca rápida e nos detalhes. A grade mostrou
+quatro colunas no desktop e duas no celular. A busca só por tipo exibiu
+o tipo nos cartões, e o foco por teclado ficou visível.
+
+Migrações hospedadas
+O histórico verificado pelo conector continha 20261206205100 e
+20261206205113. A CLI exigiu autenticação para vincular o projeto e o
+dry-run direcionado por referência não conseguiu conexão IPv6 direta.
+As migrations de tipo e capas não foram aplicadas nesta sessão de
+validação. Os testes com tipo e capas usaram ambiente local simulado.

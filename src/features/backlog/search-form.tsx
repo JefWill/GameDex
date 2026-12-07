@@ -21,7 +21,7 @@ export function BacklogSearchForm() {
       </form>
       {pending && <p className="notice" role="status">Pesquisando no catálogo…</p>}
       {!pending && result?.status === "invalid" && <AvisoDeBusca titulo="Filtros inválidos." mensagem={result.message} role="alert" />}
-      {!pending && result?.status === "unavailable" && <AvisoDeBusca titulo="Catálogo indisponível." mensagem={catalogUnavailableMessage} role="alert" />}
+      {!pending && result?.status === "unavailable" && <AvisoDeBusca titulo="Busca indisponível." mensagem={result.message ?? catalogUnavailableMessage} role="alert" />}
       {!pending && result?.status === "ok" && (
         <GameResults games={result.games} heading="h3" renderAction={(id) => <AddBacklogForm gameId={id} showBacklogLink={false} />} />
       )}

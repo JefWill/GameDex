@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { logout } from "../../features/auth/actions";
-import { BacklogEntryControls } from "../../features/backlog/forms";
-import { type BacklogStatus, statusLabels } from "../../features/backlog/model";
+import { BacklogEntryControls, BacklogMutationFeedback } from "../../features/backlog/forms";
+import { type BacklogStatus, isBacklogStatus, statusLabels } from "../../features/backlog/model";
 import { BacklogSearchForm } from "../../features/backlog/search-form";
 import { getAuthenticatedSupabase } from "../../lib/supabase/server";
+import { authUnavailableMessage } from "../../lib/supabase/config";
 
 export const metadata: Metadata = { title: "Backlog" };
 export const dynamic = "force-dynamic";
@@ -14,52 +15,74 @@ type BacklogEntry = {
   id: string;
   game_id: string;
   status: BacklogStatus;
-  game: { title: string; release_year: number } | null;
+  game: { title: string; release_year: number; image_path: string | null } | null;
 };
 
 export default async function BacklogPage({ searchParams }: {
-  searchParams: Promise<{ erro?: string | string[] }>;
+  searchParams: Promise<{ erro?: string | string[]; status?: string | string[] }>;
 }) {
   const session = await getAuthenticatedSupabase();
-  if (!session) redirect("/login");
-  const { erro } = await searchParams;
+  if (session.status === "anonymous") redirect("/login");
+  if (session.status === "unavailable") {
+    return <section className="panel"><h1>Backlog</h1><p role="alert">{authUnavailableMessage}</p></section>;
+  }
+  const { erro, status: requestedStatus } = await searchParams;
+  const status = isBacklogStatus(requestedStatus) ? requestedStatus : null;
   const { data: entries, error } = await session.supabase.from("backlog_entries")
-    .select("id,game_id,status,game:games(title,release_year)")
+    .select("id,game_id,status,game:games(title,release_year,image_path)")
     .eq("user_id", session.user.id)
     .order("created_at", { ascending: false }).order("id")
     .overrideTypes<BacklogEntry[], { merge: false }>();
+  const counts: Record<BacklogStatus, number> = { want_to_play: 0, playing: 0, completed: 0 };
+  for (const entry of entries ?? []) counts[entry.status]++;
+  const visibleEntries = entries?.filter((entry) => !status || entry.status === status) ?? [];
 
   return (
-    <section className="panel">
-      <div className="backlog-header">
-        <div>
-          <h1>Backlog</h1>
-          <p>Sessão ativa para {session.user.email}.</p>
-        </div>
-        <form action={logout}>
-          <button className="secondary-button">Sair</button>
-        </form>
-      </div>
+    <section>
+      <h1>Backlog</h1>
       {erro === "saida" && <p className="notice" role="alert">Não foi possível encerrar a sessão. Tente novamente.</p>}
-      {error ? (
-        <p className="notice" role="alert">Não foi possível carregar o backlog. Recarregue a página para tentar novamente.</p>
-      ) : entries.length === 0 ? (
-        <p>Seu backlog está vazio. <Link href="/catalogo">Escolher um jogo no catálogo</Link></p>
-      ) : (
-        <ul className="backlog-list" aria-label="Jogos do backlog">
-          {entries.map((entry) => (
-            <li key={entry.id}>
-              <h2><Link href={`/jogos/${encodeURIComponent(entry.game_id)}`}>{entry.game?.title ?? entry.game_id}</Link></h2>
-              <p className="backlog-meta">
-                {entry.game && <span>{entry.game.release_year}</span>}
-                <strong>{statusLabels[entry.status]}</strong>
-              </p>
-              <BacklogEntryControls id={entry.id} status={entry.status} />
-            </li>
-          ))}
-        </ul>
-      )}
-      <BacklogSearchForm />
+      <nav className="backlog-filters" aria-label="Filtrar backlog por status">
+        <Link href="/backlog" aria-current={!status ? "page" : undefined}>Todos{!error && <span>{entries.length}</span>}</Link>
+        {Object.entries(statusLabels).map(([value, label]) => (
+          <Link key={value} href={`/backlog?status=${value}`} aria-current={status === value ? "page" : undefined}>
+            {label}{!error && isBacklogStatus(value) && <span>{counts[value]}</span>}
+          </Link>
+        ))}
+      </nav>
+      <BacklogMutationFeedback>
+        {error ? (
+          <p className="notice" role="alert">Não foi possível carregar o backlog. Recarregue a página para tentar novamente.</p>
+        ) : visibleEntries.length === 0 ? (
+          <p>{status ? "Nenhum jogo neste status." : "Seu backlog está vazio."}{" "}
+            <Link href={status ? "/backlog" : "/catalogo"}>{status ? "Ver todos os jogos do backlog" : "Escolher um jogo no catálogo"}</Link>
+          </p>
+        ) : (
+          <ul className="backlog-list" aria-label="Jogos do backlog">
+            {visibleEntries.map((entry) => (
+              <li key={entry.id}>
+                <Link className="backlog-game" href={`/jogos/${encodeURIComponent(entry.game_id)}`}>
+                  <Image
+                    className="backlog-cover"
+                    src={entry.game?.image_path || "/images/game-cover.png"}
+                    alt=""
+                    width={64}
+                    height={96}
+                  />
+                  <div>
+                    <h2>{entry.game?.title ?? entry.game_id}</h2>
+                    <div className="backlog-meta">
+                      {entry.game && <span>{entry.game.release_year}</span>}
+                      <span className="status-badge" data-status={entry.status}>{statusLabels[entry.status]}</span>
+                    </div>
+                  </div>
+                </Link>
+                <BacklogEntryControls id={entry.id} status={entry.status} />
+              </li>
+            ))}
+          </ul>
+        )}
+        <BacklogSearchForm />
+      </BacklogMutationFeedback>
     </section>
   );
 }

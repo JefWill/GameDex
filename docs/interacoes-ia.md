@@ -437,3 +437,58 @@ evolução em relação à semana anterior. Use as entregas e os testes
 registrados. Se o estado da semana anterior não estiver documentado,
 deixe esse trecho indicado para eu completar.
 ```
+
+## IA-008 · Revisão das falhas do GameDex · 07/12/2026
+
+**Ferramenta:** Codex.  
+**Solicitação:** corrigir, em uma branch nova e com commits separados, o relatório de revisão de `f070c8f`. O relatório descreveu problemas no cache de detalhes no Windows, na recuperação de falhas do catálogo e do Auth, na confirmação de remoção, no timeout e na validação de IDs. Também pediu alinhar as receitas R14, R16 e R18, revisar problemas menores e deixou melhorias para depois das correções.  
+**Restrições:** manter os requisitos das receitas, preservar as migrations aplicadas, validar cada item e aguardar confirmação do dono para alterações no Supabase hospedado.  
+**Rastreabilidade:** [revisão após a entrega](requisitos.md#revisão-após-a-entrega).
+
+## IA-009 · Pendências após a revisão · 07/12/2026
+
+**Ferramenta:** Codex.
+
+**Solicitação:** continuar a branch `fix/revisao-gamedex` a partir de `835a0e6`. Preservar o filtro e mostrar só o aviso da última alteração ou remoção no backlog, isolar o build da suíte, aplicar o tema às telas 404 e 500 e manter um único título principal no catálogo sem perder o reuso da busca rápida. Conferir a observação de que o menu de sessão some enquanto o cabeçalho consulta a autenticação.
+
+**Restrições:** organizar as correções em commits locais, preservar a `main` e a tag `v1.0.0`, manter credenciais fora do Git e aguardar autorização do dono para publicação ou alterações no Supabase hospedado.
+
+**Rastreabilidade:** [verificação das pendências](requisitos.md#verificação-das-pendências).
+
+## IA-010 · Avisos do backlog, capas e publicação · 07/12/2026
+
+**Ferramenta:** Codex.
+
+**Solicitação:** partindo de `a660c24`, tornar o aviso das mutações do backlog visível em qualquer ponto da página, cobrir desktop e celular, manter os filtros e preservar o aviso em linha nos detalhes. Planejar capas por jogo e preparar o deploy do GameDex na Vercel, preservando as receitas 13 a 21 e o Next.js 15.
+
+**Esclarecimentos:** o autor pediu pesquisar as capas na internet e descartou a geração. Informou que tem permissão de uso e enviaria os termos. Autorizou push e integração na `main` e decidiu manter o cadastro público no Supabase aberto. A aplicação de migrations no ambiente hospedado e a publicação do app têm autorizações próprias.
+
+**Rastreabilidade:** [fontes das capas](capas.md) e [configuração da Vercel](../README.md#publicação-na-vercel).
+
+## IA-011 · Integração das capas oficiais · 07/12/2026
+
+**Ferramenta:** Codex.
+
+**Solicitação:** integrar as 15 capas da Steam fornecidas pelo autor à branch `fix/revisao-gamedex`, criar uma migration local, ajustar as proporções mantendo a capa genérica, exibir o crédito e verificar catálogo, busca rápida e detalhes em desktop e celular.
+
+**Restrições:** registrar a origem e a situação dos direitos das imagens. Push, deploy e alteração no Supabase hospedado exigem autorização.
+
+**Rastreabilidade:** [capas do catálogo](capas.md).
+
+## IA-013 · Finalização para apresentação · 07/12/2026
+
+**Ferramenta:** Codex.
+
+**Solicitação:** revisar as alterações de cadastro e acesso inicial em commit separado; aplicar as migrations de tipo e capas depois de conferir o dry-run; melhorar catálogo, backlog, navegação, login, cadastro e início; adicionar o ícone; validar os fluxos com as contas demo e preparar seis jogos para apresentar; documentar as evidências e um roteiro de 5 a 8 minutos; publicar por pull request, marcar `v1.1.0` e implantar na Vercel.
+
+**Restrições:** preservar `v1.0.0`, o histórico, as configurações de autenticação e as receitas 13 a 21. Manter tema escuro, contraste, navegação por teclado, estados e rótulos. O autor autorizou remover somente o item descartável usado no teste.
+
+**Rastreabilidade:** [roteiro](roteiro-apresentacao.md) e [validação para apresentação](requisitos.md#validação-para-apresentação).
+
+## IA-012 · Cadastro e início pelo login · 07/12/2026
+
+**Ferramenta:** Claude Code.
+
+**Solicitação:** iniciar o app na tela de login e oferecer a opção de criar conta.
+
+**Resultado:** rota `/cadastro`, redirecionamento de visitantes de `/` para `/login` e um teste automatizado novo. O catálogo continua público. O cadastro foi exercitado no navegador com um Auth simulado; o envio de e-mail do Supabase hospedado não foi testado.
