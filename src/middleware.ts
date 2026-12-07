@@ -56,4 +56,4 @@ function invalidGameId() {
   });
 }
 
-export const config = { matcher: ["/backlog/:path*", "/jogos/:id"] };
+export const config = { matcher: ["/backlog/:path*", "/login", "/jogos/:id"] };

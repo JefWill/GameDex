@@ -3,7 +3,7 @@ export type GameSummary = { id: string; title: string; release_year: number };
 export type CatalogSearchResult =
   | { status: "ok"; games: GameSummary[] }
   | { status: "invalid"; message: string }
-  | { status: "unavailable" };
+  | { status: "unavailable"; message?: string };
 
 export type CatalogApiResponse = { jogos: GameSummary[] } | { erro: string };
 

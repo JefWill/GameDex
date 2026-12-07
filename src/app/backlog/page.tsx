@@ -6,6 +6,7 @@ import { BacklogEntryControls } from "../../features/backlog/forms";
 import { type BacklogStatus, statusLabels } from "../../features/backlog/model";
 import { BacklogSearchForm } from "../../features/backlog/search-form";
 import { getAuthenticatedSupabase } from "../../lib/supabase/server";
+import { authUnavailableMessage } from "../../lib/supabase/config";
 
 export const metadata: Metadata = { title: "Backlog" };
 export const dynamic = "force-dynamic";
@@ -21,7 +22,10 @@ export default async function BacklogPage({ searchParams }: {
   searchParams: Promise<{ erro?: string | string[] }>;
 }) {
   const session = await getAuthenticatedSupabase();
-  if (!session) redirect("/login");
+  if (session.status === "anonymous") redirect("/login");
+  if (session.status === "unavailable") {
+    return <section className="panel"><h1>Backlog</h1><p role="alert">{authUnavailableMessage}</p></section>;
+  }
   const { erro } = await searchParams;
   const { data: entries, error } = await session.supabase.from("backlog_entries")
     .select("id,game_id,status,game:games(title,release_year)")

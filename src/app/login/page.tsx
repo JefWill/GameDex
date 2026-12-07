@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { login } from "../../features/auth/actions";
 import { isGameId } from "../../features/catalog/game-id";
-import { getSupabaseConfig } from "../../lib/supabase/config";
+import { authUnavailableMessage, getSupabaseConfig } from "../../lib/supabase/config";
+import { getAuthenticatedSupabase } from "../../lib/supabase/server";
 
 export const metadata: Metadata = { title: "Entrar" };
 
 const messages = new Map([
   ["campos", "Preencha o e-mail e a senha."],
   ["credenciais", "E-mail ou senha incorretos."],
-  ["indisponivel", "O serviço de autenticação está indisponível. Tente novamente mais tarde."],
+  ["indisponivel", authUnavailableMessage],
 ]);
 
 export default async function LoginPage({ searchParams }: {
@@ -17,7 +19,11 @@ export default async function LoginPage({ searchParams }: {
   const { erro, jogo } = await searchParams;
   const game = isGameId(jogo) ? jogo : null;
   const configured = Boolean(getSupabaseConfig());
-  const message = typeof erro === "string" ? messages.get(erro) : undefined;
+  const session = await getAuthenticatedSupabase();
+  if (session.status === "authenticated") redirect(game ? `/jogos/${encodeURIComponent(game)}` : "/backlog");
+  const message = session.status === "unavailable" && configured
+    ? authUnavailableMessage
+    : typeof erro === "string" ? messages.get(erro) : undefined;
 
   return (
     <section className="panel">
