@@ -114,6 +114,8 @@ button.primary-link:disabled, button.secondary-button:disabled { opacity: 0.55; 
 .backlog-list > li { border-top: 1px solid #33394e; padding-block: 1rem; }
 .backlog-list h2, .backlog-meta { margin-block: 0 0.5rem; }
 .backlog-meta { color: #c6cce0; }
+.backlog-filters { margin-block: 1rem; }
+.backlog-filters a[aria-current="page"] { color: #c5edb4; font-weight: 700; }
 .entry-buttons, .entry-buttons form { align-items: flex-end; }
 .entry-buttons label { display: grid; gap: 0.25rem; }
 .entry-buttons select, .secondary-button {

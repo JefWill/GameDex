@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { logout } from "../../features/auth/actions";
 import { BacklogEntryControls } from "../../features/backlog/forms";
-import { type BacklogStatus, statusLabels } from "../../features/backlog/model";
+import { type BacklogStatus, isBacklogStatus, statusLabels } from "../../features/backlog/model";
 import { BacklogSearchForm } from "../../features/backlog/search-form";
 import { getAuthenticatedSupabase } from "../../lib/supabase/server";
 import { authUnavailableMessage } from "../../lib/supabase/config";
@@ -19,17 +19,20 @@ type BacklogEntry = {
 };
 
 export default async function BacklogPage({ searchParams }: {
-  searchParams: Promise<{ erro?: string | string[]; aviso?: string | string[] }>;
+  searchParams: Promise<{ erro?: string | string[]; aviso?: string | string[]; status?: string | string[] }>;
 }) {
   const session = await getAuthenticatedSupabase();
   if (session.status === "anonymous") redirect("/login");
   if (session.status === "unavailable") {
     return <section className="panel"><h1>Backlog</h1><p role="alert">{authUnavailableMessage}</p></section>;
   }
-  const { erro, aviso } = await searchParams;
-  const { data: entries, error } = await session.supabase.from("backlog_entries")
+  const { erro, aviso, status: requestedStatus } = await searchParams;
+  const status = isBacklogStatus(requestedStatus) ? requestedStatus : null;
+  let query = session.supabase.from("backlog_entries")
     .select("id,game_id,status,game:games(title,release_year)")
-    .eq("user_id", session.user.id)
+    .eq("user_id", session.user.id);
+  if (status) query = query.eq("status", status);
+  const { data: entries, error } = await query
     .order("created_at", { ascending: false }).order("id")
     .overrideTypes<BacklogEntry[], { merge: false }>();
 
@@ -46,10 +49,18 @@ export default async function BacklogPage({ searchParams }: {
       </div>
       {erro === "saida" && <p className="notice" role="alert">Não foi possível encerrar a sessão. Tente novamente.</p>}
       {aviso === "removido" && <p className="notice" role="status">Jogo removido do backlog.</p>}
+      <nav className="backlog-filters" aria-label="Filtrar backlog por status">
+        <Link href="/backlog" aria-current={!status ? "page" : undefined}>Todos</Link>
+        {Object.entries(statusLabels).map(([value, label]) => (
+          <Link key={value} href={`/backlog?status=${value}`} aria-current={status === value ? "page" : undefined}>{label}</Link>
+        ))}
+      </nav>
       {error ? (
         <p className="notice" role="alert">Não foi possível carregar o backlog. Recarregue a página para tentar novamente.</p>
       ) : entries.length === 0 ? (
-        <p>Seu backlog está vazio. <Link href="/catalogo">Escolher um jogo no catálogo</Link></p>
+        <p>{status ? "Nenhum jogo neste status." : "Seu backlog está vazio."}{" "}
+          <Link href={status ? "/backlog" : "/catalogo"}>{status ? "Ver todos os jogos do backlog" : "Escolher um jogo no catálogo"}</Link>
+        </p>
       ) : (
         <ul className="backlog-list" aria-label="Jogos do backlog">
           {entries.map((entry) => (
