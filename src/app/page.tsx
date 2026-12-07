@@ -1,6 +1,12 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getAuthenticatedSupabase } from "../lib/supabase/server";
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Visitantes começam pelo login; o catálogo continua público.
+  const session = await getAuthenticatedSupabase();
+  if (session.status === "anonymous") redirect("/login");
+
   return (
     <section className="panel home">
       <h1>GameDex</h1>

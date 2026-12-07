@@ -21,7 +21,7 @@ export function SessionMenu() {
     return () => controller.abort();
   }, [pathname]);
 
-  if (active === null || pathname === "/login") return null;
+  if (active === null || pathname === "/login" || pathname === "/cadastro") return null;
   if (!active) return <Link href="/login">Entrar</Link>;
 
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LoginForm } from "../../features/auth/login-form";
 import { isGameId } from "../../features/catalog/game-id";
@@ -28,9 +29,11 @@ export default async function LoginPage({ searchParams }: {
   return (
     <section className="panel">
       <h1>Entrar</h1>
-      <p>{game ? "Entre para voltar aos detalhes e adicionar o jogo ao seu backlog." : "Use sua conta de demonstração para abrir o backlog privado."}</p>
+      <p>{game ? "Entre para voltar aos detalhes e adicionar o jogo ao seu backlog." : "Entre para abrir o seu backlog."}</p>
       {!configured && <p className="notice">Configure o Supabase para liberar o acesso.</p>}
       <LoginForm game={game} configured={configured} initialMessage={message} />
+      <p>Ainda não tem conta? <Link href={game ? `/cadastro?jogo=${encodeURIComponent(game)}` : "/cadastro"}>Criar conta</Link></p>
+      <p><Link href="/catalogo">Ver o catálogo sem entrar</Link></p>
     </section>
   );
 }

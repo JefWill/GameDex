@@ -55,12 +55,13 @@ Execute `npm start` depois do build para testar as rotas em modo de produção. 
 
 | Rota | Funcionalidade |
 | --- | --- |
-| `/` | Apresentação e links para o catálogo e o backlog. |
+| `/` | Visitantes vão para o login. Com sessão, apresentação e links para o catálogo e o backlog. |
 | `/catalogo` | Catálogo público com capas, busca por título no servidor e filtros na URL. |
 | `/catalogo/busca-rapida` | Busca no navegador com carregamento e resultados em tabela pela API própria. |
 | `GET /api/jogos` | Route Handler público que devolve resultados em JSON e valida os filtros. |
 | `/jogos/[id]` | Detalhes públicos com ano, resumo, imagem e opção de adicionar ao backlog. Celeste e Hades são pré-gerados. Os demais jogos abrem sob demanda. |
-| `/login` | Formulário de e-mail e senha e mensagem para credenciais inválidas. |
+| `/login` | Formulário de e-mail e senha, link para criar conta e acesso ao catálogo sem entrar. |
+| `/cadastro` | Criação de conta com e-mail e senha de no mínimo 8 caracteres. Se o Supabase exigir confirmação, a tela pede para conferir o e-mail. |
 | `/backlog` | Lista privada com filtro e alteração de status, remoção com confirmação e busca via Server Action. |
 
 Para testar o fluxo, abra um jogo no catálogo e selecione **Adicionar ao backlog**. Caso precise entrar, você volta ao jogo para confirmar a inclusão. Se já estiver em **Backlog**, pesquise em **Buscar para adicionar** e inclua o jogo direto pelo resultado. Um novo item começa em **Quero Jogar**. Uma inclusão duplicada preserva o status atual.

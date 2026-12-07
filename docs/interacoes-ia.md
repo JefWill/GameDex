@@ -474,3 +474,11 @@ deixe esse trecho indicado para eu completar.
 **Restrições:** registrar a origem e a situação dos direitos das imagens. Push, deploy e alteração no Supabase hospedado exigem autorização.
 
 **Rastreabilidade:** [capas do catálogo](capas.md).
+
+## IA-012 · Cadastro e início pelo login · 07/12/2026
+
+**Ferramenta:** Claude Code.
+
+**Solicitação:** iniciar o app na tela de login e oferecer a opção de criar conta.
+
+**Resultado:** rota `/cadastro`, redirecionamento de visitantes de `/` para `/login` e um teste automatizado novo. O catálogo continua público. O cadastro foi exercitado no navegador com um Auth simulado; o envio de e-mail do Supabase hospedado não foi testado.

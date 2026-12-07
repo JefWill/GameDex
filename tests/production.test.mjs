@@ -103,6 +103,14 @@ after(async () => {
   }
 });
 
+test("visitante começa no login, com acesso ao cadastro", async () => {
+  const home = await fetch(base + "/", { redirect: "manual" });
+  assert.equal(home.status, 307);
+  assert.equal(new URL(home.headers.get("location"), base).pathname, "/login");
+  assert.match(await (await fetch(base + "/login")).text(), /href="\/cadastro">Criar conta<\/a>/);
+  assert.equal((await fetch(base + "/cadastro")).status, 200);
+});
+
 test("canonicaliza detalhes e responde 404 para formatos inválidos", async () => {
   const uppercase = await fetch(base + "/jogos/CELESTE?origem=teste", { redirect: "manual" });
   assert.equal(uppercase.status, 308);
