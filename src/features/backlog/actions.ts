@@ -28,7 +28,7 @@ export async function addBacklogGame(_: BacklogActionResult | null, formData: Fo
   return { status: "success", message: "Jogo adicionado ao backlog como Quero Jogar." };
 }
 
-export async function updateBacklogStatus(_: BacklogActionResult | null, formData: FormData): Promise<BacklogActionResult> {
+export async function updateBacklogStatus(formData: FormData): Promise<BacklogActionResult> {
   const session = await getAuthenticatedSupabase({ writeCookies: true });
   if (session.status === "anonymous") redirect("/login");
   if (session.status === "unavailable") return { status: "error", message: authUnavailableMessage };
@@ -49,7 +49,7 @@ export async function updateBacklogStatus(_: BacklogActionResult | null, formDat
   return { status: "success", message: "Status atualizado." };
 }
 
-export async function removeBacklogGame(_: BacklogActionResult | null, formData: FormData): Promise<BacklogActionResult> {
+export async function removeBacklogGame(formData: FormData): Promise<BacklogActionResult> {
   const session = await getAuthenticatedSupabase({ writeCookies: true });
   if (session.status === "anonymous") redirect("/login");
   if (session.status === "unavailable") return { status: "error", message: authUnavailableMessage };
@@ -64,5 +64,5 @@ export async function removeBacklogGame(_: BacklogActionResult | null, formData:
   if (!data) return { status: "error", message: "Item indisponível no seu backlog." };
 
   revalidatePath("/backlog");
-  redirect("/backlog?aviso=removido");
+  return { status: "success", message: "Jogo removido do backlog." };
 }
