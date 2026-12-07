@@ -4,10 +4,11 @@ import type { ReactNode } from "react";
 import { AvisoDeBusca } from "./aviso-de-busca";
 import type { GameSummary } from "./model";
 
-export function GameResults({ games, renderAction, heading: Heading = "h2" }: {
+export function GameResults({ games, renderAction, asTable = false, heading: Heading = "h2" }: {
   games: GameSummary[];
   renderAction?: (gameId: string) => ReactNode;
   heading?: "h2" | "h3";
+  asTable?: boolean;
 }) {
   if (games.length === 0) {
     return <AvisoDeBusca titulo="Nenhum jogo encontrado." mensagem="Altere o título ou o ano e pesquise novamente." role="status" />;
@@ -16,7 +17,16 @@ export function GameResults({ games, renderAction, heading: Heading = "h2" }: {
   return (
     <section className="catalog-results" aria-label="Jogos">
       <Heading>Jogos</Heading>
-      <ul>
+      {asTable ? (
+        <table className="catalog-table" aria-label="Resultados da busca rápida">
+          <thead><tr><th scope="col">Título</th><th scope="col">Ano</th></tr></thead>
+          <tbody>
+            {games.map((game) => (
+              <tr key={game.id}><td><GameResultTitle game={game} /></td><td>{game.release_year}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      ) : <ul>
         {games.map((game) => (
           <li key={game.id}>
             <div className="catalog-result-game">
@@ -26,7 +36,7 @@ export function GameResults({ games, renderAction, heading: Heading = "h2" }: {
             {renderAction?.(game.id)}
           </li>
         ))}
-      </ul>
+      </ul>}
     </section>
   );
 }
