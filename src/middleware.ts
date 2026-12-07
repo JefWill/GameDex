@@ -10,9 +10,9 @@ export async function middleware(request: NextRequest) {
     try {
       canonical = decodeURIComponent(segment).toLowerCase();
     } catch {
-      return invalidGameId();
+      return invalidGameId(request);
     }
-    if (!isGameId(canonical)) return invalidGameId();
+    if (!isGameId(canonical)) return invalidGameId(request);
 
     if (segment !== canonical) {
       const url = request.nextUrl.clone();
@@ -49,10 +49,10 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-function invalidGameId() {
-  return new NextResponse("Jogo não encontrado.", {
+function invalidGameId(request: NextRequest) {
+  return NextResponse.rewrite(new URL("/jogo-nao-encontrado", request.url), {
     status: 404,
-    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+    headers: { "Cache-Control": "no-store" },
   });
 }
 

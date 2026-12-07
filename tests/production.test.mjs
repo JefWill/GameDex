@@ -109,9 +109,15 @@ test("canonicaliza detalhes e responde 404 para formatos inválidos", async () =
   assert.equal(new URL(uppercase.headers.get("location"), base).pathname, "/jogos/celeste");
   assert.equal(new URL(uppercase.headers.get("location"), base).search, "?origem=teste");
   assert.equal((await fetch(base + "/jogos/celeste")).status, 200);
-  for (const invalid of ["%00", "a".repeat(3000)]) {
+  for (const invalid of ["nao_existe", "%00", "a".repeat(3000)]) {
     const start = runtimeLogs.length;
-    assert.equal((await fetch(base + "/jogos/" + invalid)).status, 404);
+    const response = await fetch(base + "/jogos/" + invalid);
+    assert.equal(response.status, 404);
+    assert.match(response.headers.get("cache-control") ?? "", /no-store/);
+    const html = await response.text();
+    assert.match(html, /<h1>Jogo não encontrado<\/h1>/);
+    assert.match(html, /href="\/catalogo">Voltar ao catálogo<\/a>/);
+    assert.match(html, /class="site-header"/);
     assert.doesNotMatch(runtimeLogs.slice(start), /Failed to update prerender cache/i);
   }
 });
@@ -121,7 +127,11 @@ test("localiza indisponibilidade dos detalhes e recupera a rota", async () => {
   try {
     const failed = await fetch(base + "/jogos/tunic");
     assert.equal(failed.status, 500);
-    assert.match(await failed.text(), /Serviço indisponível/);
+    const html = await failed.text();
+    assert.match(html, /<h1>Serviço indisponível<\/h1>/);
+    assert.match(html, /href="\/catalogo">Voltar ao catálogo<\/a>/);
+    assert.match(html, /class="panel"/);
+    assert.match(html, /rel="stylesheet"/);
   } finally {
     detailUnavailable = false;
   }
