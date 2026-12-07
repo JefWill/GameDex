@@ -7,7 +7,7 @@ import { catalogUnavailableMessage } from "../../../features/catalog/model";
 export const metadata: Metadata = { title: "Catálogo" };
 
 export default async function CatalogoPage({ searchParams }: {
-  searchParams: Promise<{ titulo?: string | string[]; ano?: string | string[] }>;
+  searchParams: Promise<{ titulo?: string | string[]; ano?: string | string[]; tipo?: string | string[] }>;
 }) {
   const result = await searchGames(await searchParams);
 

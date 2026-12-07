@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { AvisoDeBusca } from "./aviso-de-busca";
@@ -19,7 +20,7 @@ export function GameResults({ games, renderAction, heading: Heading = "h2" }: {
         {games.map((game) => (
           <li key={game.id}>
             <div className="catalog-result-game">
-              <Link href={`/jogos/${encodeURIComponent(game.id)}`}>{game.title}</Link>
+              <GameResultTitle game={game} />
               <span>{game.release_year}</span>
             </div>
             {renderAction?.(game.id)}
@@ -27,5 +28,14 @@ export function GameResults({ games, renderAction, heading: Heading = "h2" }: {
         ))}
       </ul>
     </section>
+  );
+}
+
+function GameResultTitle({ game }: { game: GameSummary }) {
+  return (
+    <div className="catalog-result-title">
+      <Image src={game.image_path || "/images/game-cover.png"} alt="" width={36} height={45} />
+      <Link href={`/jogos/${encodeURIComponent(game.id)}`}>{game.title}</Link>
+    </div>
   );
 }

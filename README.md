@@ -33,12 +33,13 @@ O Supabase aplica as migrations nesta ordem:
 
 1. [`20261206205100_create_games_and_backlog.sql`](supabase/migrations/20261206205100_create_games_and_backlog.sql) cria tabelas, restrições, grants e políticas de RLS.
 2. [`20261206205113_seed_games.sql`](supabase/migrations/20261206205113_seed_games.sql) carrega 15 jogos com IDs estáveis.
+3. [`20261207094923_add_game_type.sql`](supabase/migrations/20261207094923_add_game_type.sql) adiciona os tipos de jogo. Ative o filtro com `GAMEDEX_GAME_TYPES=1` no ambiente depois de aplicar essa migration ao banco que a aplicação usa.
 
 Em **Authentication → Users**, um administrador pode preparar contas de demonstração com endereços distintos e confirmados. Mantenha senhas, chaves secretas e parâmetros locais de conexão fora do Git. A aplicação usa a chave publicável e a sessão do usuário. Os resultados das verificações do ambiente hospedado constam na [matriz de requisitos](docs/requisitos.md#validação-da-entrega-4).
 
 ## Verificações
 
-Para executar `npm run build`, deixe a URL e a chave publicável disponíveis no ambiente do processo ou em `.env.local` e aplique as duas migrations na ordem acima. A tabela `games` deve estar acessível pela Data API e conter os IDs `celeste` e `hades`, usados na pré-geração. Mantenha a mesma configuração ao iniciar o servidor para atender buscas e detalhes sob demanda. Se um jogo tiver capa, use em `image_path` o caminho público de uma imagem local, por exemplo `/images/celeste.png`. O GameDex fornece uma capa genérica para os registros sem imagem.
+Para executar `npm run build`, deixe a URL e a chave publicável disponíveis no ambiente do processo ou em `.env.local` e aplique as migrations na ordem acima. A tabela `games` deve estar acessível pela Data API e conter os IDs `celeste` e `hades`, usados na pré-geração. Mantenha a mesma configuração ao iniciar o servidor para atender buscas e detalhes sob demanda. Se um jogo tiver capa, use em `image_path` o caminho público de uma imagem local, por exemplo `/images/celeste.png`. O GameDex fornece uma capa genérica para os registros sem imagem.
 
 ```sh
 npm run lint

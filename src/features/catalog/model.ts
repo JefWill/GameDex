@@ -1,4 +1,4 @@
-export type GameSummary = { id: string; title: string; release_year: number };
+export type GameSummary = { id: string; title: string; release_year: number; image_path: string | null };
 
 export type CatalogSearchResult =
   | { status: "ok"; games: GameSummary[] }
