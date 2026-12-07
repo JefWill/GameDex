@@ -21,6 +21,11 @@
     "react": "19.2.9",
     "react-dom": "19.2.9"
   },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.34"
+    }
+  },
   "devDependencies": {
     "@eslint/eslintrc": "3.3.7",
     "@types/node": "24.19.4",
