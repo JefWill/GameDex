@@ -241,3 +241,16 @@ Continuam pendentes a aplicação hospedada da migration de tipos e a ativação
 - **R16, R18 e R21.** Em produção local com Data API simulada, o Chrome carregou as 15 capas e a capa genérica na lista, na busca rápida em tabela e nos detalhes a 1280 × 768 e 375 × 768. Foram verificadas a proporção das imagens, a descrição das capas nos detalhes e a presença do crédito no rodapé. [Origem das capas](capas.md).
 - **Build.** Lint, typecheck, os três testes de `npm test` e `npm run build` passaram. O build final pré-gerou Celeste e Hades com acesso somente de leitura ao catálogo hospedado.
 - **Publicação.** A aplicação hospedada da migration continua pendente. Os arquivos devem estar no app publicado antes de o banco passar a referenciá-los. [Ordem de publicação](../README.md#publicação-na-vercel).
+
+## Validação para apresentação
+
+| Verificação | Resultado observado |
+| --- | --- |
+| Cadastro e acesso inicial | O teste automatizado conferiu o redirecionamento de visitantes para login e a rota de cadastro. No Chrome, login e cadastro couberam no cartão em desktop e em 375 px. O envio de e-mail real ficou fora desta verificação. |
+| R16, R17, R18, R19, R20 e R21 | O servidor de produção local com Supabase hospedado confirmou buscas, GET da API, POST da Server Action e detalhes a 1280 e 375 px. O build preservou Celeste e Hades pré-gerados. |
+| P03 e P04 | As duas larguras passaram por login, adição, mudança de status, recarga, remoção do item descartável e logout. A conta B recebeu listas vazias ao tentar ler e alterar o item de A, que permaneceu intacto. |
+| Capas e tipo em ambiente local | O Chrome conferiu a grade de duas e quatro colunas, as 15 capas e a genérica, o filtro por tipo, o rótulo nos cartões e o foco por teclado. O teste usou PostgreSQL descartável e Data API simulada. |
+| Conta demo principal | O banco hospedado confirmou seis jogos, dois em cada status. |
+| Banco hospedado | O histórico remoto mostrou as duas migrations iniciais. A aplicação de capas e tipos aguarda o dry-run autenticado da CLI. |
+
+Lint, checagem de tipos, os quatro testes automatizados e build passaram. O [registro de validação](evidencias/apresentacao-validacao.txt) indica o ambiente de cada verificação. O [roteiro](roteiro-apresentacao.md) cobre as receitas 13 a 21 e inclui o plano B local.

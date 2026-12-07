@@ -475,6 +475,16 @@ deixe esse trecho indicado para eu completar.
 
 **Rastreabilidade:** [capas do catálogo](capas.md).
 
+## IA-013 · Finalização para apresentação · 07/12/2026
+
+**Ferramenta:** Codex.
+
+**Solicitação:** revisar as alterações de cadastro e acesso inicial em commit separado; aplicar as migrations de tipo e capas depois de conferir o dry-run; melhorar catálogo, backlog, navegação, login, cadastro e início; adicionar o ícone; validar os fluxos com as contas demo e preparar seis jogos para apresentar; documentar as evidências e um roteiro de 5 a 8 minutos; publicar por pull request, marcar `v1.1.0` e implantar na Vercel.
+
+**Restrições:** preservar `v1.0.0`, o histórico, as configurações de autenticação e as receitas 13 a 21. Manter tema escuro, contraste, navegação por teclado, estados e rótulos. O autor autorizou remover somente o item descartável usado no teste.
+
+**Rastreabilidade:** [roteiro](roteiro-apresentacao.md) e [validação para apresentação](requisitos.md#validação-para-apresentação).
+
 ## IA-012 · Cadastro e início pelo login · 07/12/2026
 
 **Ferramenta:** Claude Code.

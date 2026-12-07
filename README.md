@@ -43,8 +43,9 @@ Para executar `npm run build`, deixe a URL e a chave publicável disponíveis no
 
 ```sh
 npm run lint
-npm run build
 npm run typecheck
+npm test
+npm run build
 ```
 
 Execute `npm start` depois do build para testar as rotas em modo de produção. Use `/catalogo?titulo=celeste&ano=2018` para conferir uma URL compartilhada. O filtro de título é parcial e ignora maiúsculas e minúsculas. O ano opcional faz uma correspondência exata. A página sem filtros lista até 50 jogos.
@@ -56,13 +57,13 @@ Execute `npm start` depois do build para testar as rotas em modo de produção. 
 | Rota | Funcionalidade |
 | --- | --- |
 | `/` | Visitantes vão para o login. Com sessão, apresentação e links para o catálogo e o backlog. |
-| `/catalogo` | Catálogo público com capas, busca por título no servidor e filtros na URL. |
+| `/catalogo` | Catálogo público em grade com capas, ano, tipo quando habilitado e filtros na URL. |
 | `/catalogo/busca-rapida` | Busca no navegador com carregamento e resultados em tabela pela API própria. |
 | `GET /api/jogos` | Route Handler público que devolve resultados em JSON e valida os filtros. |
 | `/jogos/[id]` | Detalhes públicos com ano, resumo, imagem e opção de adicionar ao backlog. Celeste e Hades são pré-gerados. Os demais jogos abrem sob demanda. |
 | `/login` | Formulário de e-mail e senha, link para criar conta e acesso ao catálogo sem entrar. |
 | `/cadastro` | Criação de conta com e-mail e senha de no mínimo 8 caracteres. Se o Supabase exigir confirmação, a tela pede para conferir o e-mail. |
-| `/backlog` | Lista privada com filtro e alteração de status, remoção com confirmação e busca via Server Action. |
+| `/backlog` | Lista privada com capas e contagem por status, alteração de status, remoção com confirmação e busca via Server Action. |
 
 Para testar o fluxo, abra um jogo no catálogo e selecione **Adicionar ao backlog**. Caso precise entrar, você volta ao jogo para confirmar a inclusão. Se já estiver em **Backlog**, pesquise em **Buscar para adicionar** e inclua o jogo direto pelo resultado. Um novo item começa em **Quero Jogar**. Uma inclusão duplicada preserva o status atual.
 
@@ -81,6 +82,7 @@ Ao pesquisar em **Buscar para adicionar**, o formulário autenticado envia um `P
 - [Validação final da versão `v1.0.0`](docs/requisitos.md#validação-final)
 - [Revisão após a entrega](docs/requisitos.md#revisão-após-a-entrega)
 - [Fontes das capas do catálogo](docs/capas.md)
+- [Roteiro de apresentação](docs/roteiro-apresentacao.md)
 
 ## Publicação na Vercel
 
@@ -88,6 +90,6 @@ Na conta do proprietário, importe [JefWill/GameDex](https://github.com/JefWill/
 
 Configure `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` no ambiente de produção antes de iniciar o build, que consulta o catálogo para pré-gerar Celeste e Hades. Use a chave publicável. Habilite `GAMEDEX_GAME_TYPES=1` após aplicar a migration de tipos ao banco de destino.
 
-Antes de aplicar a migration de capas, publique a versão que contém os arquivos em `public/images/`. Rode `supabase db push --dry-run --remote` no projeto autorizado e confira a lista. A migration de tipos também é aplicada se ainda estiver pendente. Execute `supabase db push --remote` após autorização do dono. As páginas de detalhes podem levar até cinco minutos para mostrar as capas.
+Se já houver um site em produção, publique a versão que contém os arquivos em `public/images/` antes de aplicar a migration de capas. Na primeira publicação, aplique as migrations antes do build da Vercel. Rode `supabase db push --dry-run --remote` no projeto autorizado e confira a lista antes de executar `supabase db push --remote`. A migration de tipos também é aplicada se ainda estiver pendente. As páginas de detalhes podem levar até cinco minutos para mostrar as capas.
 
-No endereço publicado, confira a home, o catálogo, a busca rápida, `GET /api/jogos`, os detalhes de Celeste e Portal 2, o redirecionamento de `/jogos/CELESTE`, o 404 de `/jogos/nao_existe` e o redirecionamento de `/backlog` para login sem sessão. O proprietário verifica o login e o ciclo de adição, mudança de status e remoção com sua própria conta.
+No endereço publicado, confira o redirecionamento para login, o início com sessão, o catálogo, a busca rápida, `GET /api/jogos`, os detalhes de Celeste e Portal 2, o redirecionamento de `/jogos/CELESTE` e o 404 de `/jogos/nao_existe`. Verifique o login e o ciclo de adição, mudança de status e remoção apenas com as contas autorizadas.
