@@ -7,7 +7,7 @@ import { logout } from "./actions";
 
 export function SessionMenu() {
   const pathname = usePathname();
-  const [state, setState] = useState<{ pathname: string | null; active: boolean } | null>(null);
+  const [active, setActive] = useState<boolean | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -15,14 +15,14 @@ export function SessionMenu() {
       .then(async (response) => {
         if (!response.ok) return;
         const { status } = await response.json();
-        if (!controller.signal.aborted) setState({ pathname, active: status === "authenticated" });
+        if (!controller.signal.aborted) setActive(status === "authenticated");
       })
       .catch(() => {});
     return () => controller.abort();
   }, [pathname]);
 
-  if ((state?.pathname !== pathname) || !state) return null;
-  if (!state.active) return pathname !== "/login" ? <Link href="/login">Entrar</Link> : null;
+  if (active === null || pathname === "/login") return null;
+  if (!active) return <Link href="/login">Entrar</Link>;
 
   return (
     <div className="session-menu">
