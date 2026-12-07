@@ -8,6 +8,8 @@ export const gameTypeLabels = {
   simulacao: "Simulação",
 };
 
-export function isGameType(value: string) {
+export type GameType = keyof typeof gameTypeLabels;
+
+export function isGameType(value: string): value is GameType {
   return Object.hasOwn(gameTypeLabels, value);
 }

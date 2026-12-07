@@ -21,13 +21,11 @@ export function SessionMenu() {
     return () => controller.abort();
   }, [pathname]);
 
-  if (active === null || pathname === "/login" || pathname === "/cadastro") return null;
+  if (pathname === "/login" || pathname === "/cadastro") return null;
+  if (active === null) return null;
   if (!active) return <Link href="/login">Entrar</Link>;
 
   return (
-    <div className="session-menu">
-      <span>Sessão ativa</span>
-      {pathname !== "/backlog" && <form action={logout}><button className="secondary-button">Sair</button></form>}
-    </div>
+    <form action={logout}><button className="secondary-button">Sair</button></form>
   );
 }

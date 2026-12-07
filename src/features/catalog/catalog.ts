@@ -74,7 +74,10 @@ export async function searchGames(input: CatalogFilterInput, options?: { titleRe
 
   try {
     const client = createPublicCatalogClient((input, init) => fetch(input, { ...init, cache: "no-store" }));
-    let query = client.from("games").select("id,title,release_year,image_path");
+    const fields = isGameTypeFilterEnabled()
+      ? "id,title,release_year,image_path,game_type"
+      : "id,title,release_year,image_path";
+    let query = client.from("games").select(fields);
 
     if (filters.title) {
       // O operador imatch faz a busca parcial sem transformar a entrada em curingas.

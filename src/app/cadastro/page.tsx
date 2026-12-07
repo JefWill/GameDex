@@ -17,9 +17,9 @@ export default async function SignupPage({ searchParams }: {
   if (session.status === "authenticated") redirect(game ? `/jogos/${encodeURIComponent(game)}` : "/backlog");
 
   return (
-    <section className="panel">
+    <section className="panel auth-card">
       <h1>Criar conta</h1>
-      <p>Crie sua conta para montar um backlog pessoal.</p>
+      <p>Descubra jogos no GameDex e crie sua conta para montar um backlog pessoal.</p>
       <SignupForm game={game} configured={Boolean(getSupabaseConfig())} />
       <p>Já tem conta? <Link href={game ? `/login?jogo=${encodeURIComponent(game)}` : "/login"}>Entrar</Link></p>
     </section>

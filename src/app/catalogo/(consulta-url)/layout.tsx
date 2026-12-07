@@ -6,12 +6,17 @@ import BuscaRapidaPage from "../busca-rapida/page";
 import { isGameTypeFilterEnabled } from "../../../features/catalog/catalog";
 
 export default function ConsultaUrlLayout({ children }: { children: ReactNode }) {
+  const showGameType = isGameTypeFilterEnabled();
+
   return (
     <>
       <h1>Catálogo</h1>
-      <AvisoDeBusca titulo="Busca pelo catálogo." mensagem="Os filtros ficam na URL para você compartilhar a pesquisa." />
+      <AvisoDeBusca
+        titulo="Busca pelo catálogo."
+        mensagem={showGameType ? "Encontre seu próximo jogo pelo título, ano ou tipo." : "Encontre seu próximo jogo pelo título ou ano."}
+      />
       <Suspense>
-        <CatalogSearchForm showGameType={isGameTypeFilterEnabled()} />
+        <CatalogSearchForm showGameType={showGameType} />
       </Suspense>
       {children}
       <QuickSearchDisclosure><BuscaRapidaPage /></QuickSearchDisclosure>

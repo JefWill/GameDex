@@ -152,6 +152,12 @@ test("API retorna resultados, vazio, filtros inválidos e falha em tempo limitad
   const query = await fetch(base + "/api/jogos?titulo=celeste&ano=2018&tipo=plataforma");
   assert.equal(query.status, 200);
   assert.deepEqual((await query.json()).jogos.map((game) => game.id), ["celeste"]);
+  const byType = await fetch(base + "/catalogo?tipo=plataforma");
+  assert.equal(byType.status, 200);
+  const catalog = await byType.text();
+  assert.match(catalog, /class="catalog-grid"/);
+  assert.match(catalog, /2018(?:<!-- -->)? · Plataforma/);
+  assert.doesNotMatch(catalog, /href="\/jogos\/hades"/);
   const empty = await fetch(base + "/api/jogos?titulo=celeste&tipo=acao");
   assert.deepEqual(await empty.json(), { jogos: [] });
   assert.equal((await fetch(base + "/api/jogos?titulo=celeste&ano=NaN")).status, 400);

@@ -18,5 +18,5 @@ export default async function CatalogoPage({ searchParams }: {
     return <AvisoDeBusca titulo="Catálogo indisponível." mensagem={catalogUnavailableMessage} />;
   }
 
-  return <GameResults games={result.games} />;
+  return <GameResults games={result.games} layout="grid" />;
 }

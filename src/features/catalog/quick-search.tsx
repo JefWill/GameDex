@@ -46,7 +46,7 @@ export function QuickSearch() {
       </form>
       {loading && <p className="notice" role="status">Pesquisando no catálogo…</p>}
       {result?.status === "error" && <AvisoDeBusca titulo="Falha na busca." mensagem={result.message} role="alert" />}
-      {result?.status === "ok" && <GameResults games={result.games} asTable />}
+      {result?.status === "ok" && <GameResults games={result.games} layout="table" />}
     </>
   );
 }

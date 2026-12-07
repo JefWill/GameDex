@@ -27,9 +27,10 @@ export default async function LoginPage({ searchParams }: {
     : typeof erro === "string" ? messages.get(erro) : undefined;
 
   return (
-    <section className="panel">
+    <section className="panel auth-card">
       <h1>Entrar</h1>
-      <p>{game ? "Entre para voltar aos detalhes e adicionar o jogo ao seu backlog." : "Entre para abrir o seu backlog."}</p>
+      <p>O GameDex reúne um catálogo de jogos e seu backlog pessoal.</p>
+      {game && <p>Entre para voltar aos detalhes e adicionar o jogo ao seu backlog.</p>}
       {!configured && <p className="notice">Configure o Supabase para liberar o acesso.</p>}
       <LoginForm game={game} configured={configured} initialMessage={message} />
       <p>Ainda não tem conta? <Link href={game ? `/cadastro?jogo=${encodeURIComponent(game)}` : "/cadastro"}>Criar conta</Link></p>

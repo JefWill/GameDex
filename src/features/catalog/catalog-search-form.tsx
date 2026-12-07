@@ -33,7 +33,7 @@ export function CatalogSearchForm({ showGameType }: { showGameType: boolean }) {
     <form method="get" action="/catalogo" onSubmit={submit} className="catalog-form">
       <label>
         Título
-        <input name="titulo" type="search" required maxLength={100} value={title} onChange={(event) => setTitle(event.target.value)} />
+        <input name="titulo" type="search" required={!gameType} maxLength={100} value={title} onChange={(event) => setTitle(event.target.value)} />
       </label>
       <label>
         Ano (opcional)
