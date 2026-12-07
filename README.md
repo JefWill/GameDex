@@ -49,6 +49,8 @@ npm run typecheck
 
 Execute `npm start` depois do build para testar as rotas em modo de produção. Use `/catalogo?titulo=celeste&ano=2018` para conferir uma URL compartilhada. O filtro de título é parcial e ignora maiúsculas e minúsculas. O ano opcional faz uma correspondência exata. A página sem filtros lista até 50 jogos.
 
+`npm test` gera um build e testa o servidor de produção com uma Data API simulada em loopback. O teste usa a pasta `.next` e substitui o build anterior. Execute `npm run build` depois da suíte para voltar a usar o Supabase configurado localmente.
+
 ## Estado atual
 
 | Rota | Funcionalidade em `v1.0.0` |
