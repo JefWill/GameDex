@@ -437,3 +437,10 @@ evolução em relação à semana anterior. Use as entregas e os testes
 registrados. Se o estado da semana anterior não estiver documentado,
 deixe esse trecho indicado para eu completar.
 ```
+
+## IA-008 · Revisão das falhas do GameDex · 07/12/2026
+
+**Ferramenta:** Codex.  
+**Solicitação:** corrigir, em uma branch nova e com commits separados, o relatório de revisão de `f070c8f`. O relatório descreveu problemas no cache de detalhes no Windows, na recuperação de falhas do catálogo e do Auth, na confirmação de remoção, no timeout e na validação de IDs. Também pediu alinhar as receitas R14, R16 e R18, revisar problemas menores e deixou melhorias para depois das correções.  
+**Restrições:** manter os requisitos das receitas, preservar as migrations aplicadas, validar cada item e aguardar confirmação do dono para alterações no Supabase hospedado.  
+**Rastreabilidade:** [revisão após a entrega](requisitos.md#revisão-após-a-entrega).

@@ -7,11 +7,11 @@
 | ID | Requisito | Critério de aceite | Estado | Local da evidência |
 | --- | --- | --- | --- | --- |
 | R13 | Primeiro app com App Router | Abrir `/` e `/catalogo` e conferir as páginas com JSX e export padrão, definidas por pastas. | Concluído | [Home](../src/app/page.tsx), [catálogo](<../src/app/catalogo/(consulta-url)/page.tsx>) e [teste no Chrome da entrega 1](#navegação-local). |
-| R14 | Páginas aninhadas, componente compartilhado e props | Abrir `/catalogo` e `/catalogo/busca-rapida` e conferir as mensagens distintas. | Verificado na fundação. Revisão em validação | [Componente](../src/features/catalog/aviso-de-busca.tsx), [layout da busca por URL](<../src/app/catalogo/(consulta-url)/layout.tsx>), [busca rápida](../src/app/catalogo/busca-rapida/page.tsx) e [histórico da fundação](#navegação-local). |
+| R14 | Páginas aninhadas, componente compartilhado e props | Conferir mensagens distintas nas duas buscas e abrir a busca rápida no catálogo. | Verificado na revisão | [Aviso compartilhado](../src/features/catalog/aviso-de-busca.tsx), [layout pai](<../src/app/catalogo/(consulta-url)/layout.tsx>), [subpágina reutilizada](../src/app/catalogo/busca-rapida/page.tsx) e [teste de revisão](#revisão-após-a-entrega). |
 | R15 | Layouts e navegação | Navegar por `Link` entre home e catálogo e entre os dois modos de busca. Verificar que o menu global aparece em todas as rotas, o menu local só aparece no catálogo e ambos os layouts renderizam `children`. | Concluído | [Layout raiz](../src/app/layout.tsx), [layout do catálogo](../src/app/catalogo/layout.tsx) e [teste no Chrome](#navegação-local). |
-| R16 | Busca no servidor | Aguardar `searchParams`, pesquisar por título e ano e distinguir resultado, lista vazia, filtros inválidos e falha. | Verificado | [Teste da busca no Supabase hospedado](#navegador-com-supabase-hospedado) e [testes de vazio, entrada inválida e serviço indisponível na Data API simulada](#r16--busca-no-servidor). |
+| R16 | Busca no servidor | Aguardar `searchParams`, pesquisar por título, ano e tipo, exibir título, ano e capa e distinguir vazio, filtro inválido e falha. | Busca e capa verificadas. Tipo verificado localmente, com ativação hospedada pendente. | [Busca no Supabase hospedado](#navegador-com-supabase-hospedado), [filtro e capa na revisão](#receitas-r16-e-r18) e [testes de falha e vazio](#r16--busca-no-servidor). |
 | R17 | Formulário GET e URL | Enviar título e ano com Enter, atualizar a URL via `router.push`, preservar o formulário no layout e repetir a pesquisa via URL, voltar e avançar. | Verificado em produção local | [Formulário](../src/features/catalog/catalog-search-form.tsx), [layout aninhado](<../src/app/catalogo/(consulta-url)/layout.tsx>) e [evidência R17](#r17--formulário-e-histórico). |
-| R18 | Busca no navegador com `useState` | Controlar campos e resultados com `useState`, enviar via `onSubmit`, bloquear o botão durante a consulta e reativá-lo em `finally`, inclusive em caso de erro. | Verificado | [Componente cliente](../src/features/catalog/quick-search.tsx) e [evidência no Chrome](#r18--busca-rápida). |
+| R18 | Busca no navegador com `useState` | Controlar campos e resultados com `useState`, enviar via `onSubmit`, reativar o botão em `finally` e mostrar os resultados em tabela. | Verificado | [Componente cliente](../src/features/catalog/quick-search.tsx), [estados e recuperação](#r18--busca-rápida) e [tabela na revisão](#receitas-r16-e-r18). |
 | R19 | API própria com Route Handler | Conferir o `GET /api/jogos` na aba Network, o JSON consumido por `fetch`, `200` com ou sem resultados, `400` para filtro inválido e `503` quando o catálogo estiver indisponível. | Verificado | [Route Handler](../src/app/api/jogos/route.ts), [consulta e validação](../src/features/catalog/catalog.ts) e [captura Network](evidencias/entrega-5-network.txt). |
 | R20 | Busca com Server Actions | Validar `FormData` em uma função assíncrona de um módulo `'use server'`, mostrar sucesso, vazio e ano inválido e observar o POST na aba Network. | Verificado | [Server Action de busca](../src/features/backlog/search-action.ts), [formulário do backlog](../src/features/backlog/search-form.tsx) e [captura dos POSTs da busca](evidencias/entrega-5-network.txt). |
 | R21 | Rotas dinâmicas e geração estática | Usar `await params`, `next/image`, `generateStaticParams` e `notFound()`. Conferir dois IDs pré-gerados no build, um ID válido sob demanda e um ID inexistente com `404` após `npm start`. | Verificado | [Build com Supabase hospedado](evidencias/entrega-4-build-hospedado.txt), [Portal 2 sob demanda com Supabase hospedado](#navegador-com-supabase-hospedado) e [imagem, HTTP 404 e erro do serviço na Data API simulada](#r21--pré-geração-e-detalhes). |
@@ -25,7 +25,7 @@
 | P03 | Ao menos um CRUD | Adicionar um jogo em Quero Jogar, listar, mudar para Jogando e Zerado, remover e recarregar para confirmar. | Concluído | [Fluxo de CRUD no navegador com Supabase hospedado](#navegador-com-supabase-hospedado). |
 | P04 | Autenticação | Entrar, sair, testar o redirecionamento sem sessão e validar com duas contas que cada uma só acessa e altera os próprios itens. | Concluído | [Login e logout no navegador](#navegador-com-supabase-hospedado) e [isolamento com clientes autenticados na Data API hospedada](#isolamento-na-data-api-hospedada). |
 | P05 | Ao menos uma página ou funcionalidade | Pesquisar, abrir os detalhes e organizar um jogo no backlog. | Concluído | [Fluxo integrado no navegador com Supabase hospedado](#navegador-com-supabase-hospedado). |
-| P06 | Grupo, GitHub e evolução | Informar até três integrantes, link acessível do GitHub e evolução real em relação à semana anterior, vinculada a um commit ou tag. | Parcial | [Autoria individual](../README.md), tag `v1.0.0` e [validação final](#validação-final). A situação da semana anterior deverá ser preenchida na resposta acadêmica. |
+| P06 | Grupo, GitHub e evolução | Informar até três integrantes, link acessível do GitHub e evolução real em relação à semana anterior, vinculada a um commit ou tag. | Parcial | [Autoria individual](../README.md), [tag pública `v1.0.0`](https://github.com/JefWill/GameDex/tree/v1.0.0) e [validação final](#validação-final). A situação da semana anterior ainda depende do autor. |
 | P07 | Registro das interações com IA | Abrir o link no README, conferir os prompts de planejamento e de implementação e identificar as entregas correspondentes. | Concluído | [README](../README.md) e [registro de interações](interacoes-ia.md). O prompt de planejamento foi comparado com o original, e os caminhos locais do prompt de implementação foram redigidos. |
 
 ## Validação local da entrega 1
@@ -177,3 +177,33 @@ O Chrome registrou `GET /api/jogos` com resultado e com lista vazia, além de `4
 ### Revisão para publicação
 
 Os arquivos de configuração em uso e as credenciais de demonstração ficam em arquivos de ambiente ignorados. O repositório inclui `.env.example` com valores fictícios, instruções no [README](../README.md), [migrations](../supabase/migrations) e o [registro de IA](interacoes-ia.md). A revisão de publicação verificou os arquivos, as mensagens de commit, a tag e os registros de rede em busca de credenciais e configurações locais.
+
+## Revisão após a entrega
+
+Em 07/12/2026, a branch `fix/revisao-gamedex` partiu da `main` em `f070c8f`. Lint, typecheck e build passaram em cada commit de implementação. O build de verificação consultou o catálogo hospedado em modo de leitura. Os cenários de falha, sessão e remoção foram exercitados com uma Data API e um Auth simulados em loopback, no servidor de produção e no Chrome.
+
+| Verificação | Resultado observado |
+| --- | --- |
+| R14 | As duas páginas exibiram avisos diferentes com o componente compartilhado. O catálogo também abriu a subpágina de busca rápida no próprio layout. |
+| Itens 1 e 6 | Com o relógio do servidor avançado em 310 segundos, a URL em maiúsculas retornou `308`, manteve a query e o detalhe canônico retornou `200` após reiniciar. Os IDs malformado e excessivo retornaram `404` sem erro no log do cache. |
+| Item 2 | A falha forçada de um jogo sob demanda retornou `500` em português. A mesma URL voltou a responder `200` assim que o catálogo simulado se recuperou. |
+| Item 3 | Sem sessão, houve redirecionamento para login. Com sessão, o login redirecionou para backlog ou detalhes. Auth `503` exibiu aviso na rota privada. |
+| Item 4 | Cancelar manteve o item. Confirmar removeu o último item e mostrou a confirmação sobre a lista vazia. |
+| Item 5 | Houve uma única tentativa com upstream `503`. A consulta sem resposta retornou `503` em 4.023 ms no teste final, com limite de quatro segundos na chamada ao catálogo. |
+
+### Receitas R16 e R18
+
+A consulta somente leitura pela Data API hospedada retornou Celeste em 2018 com a coluna `image_path`. O Chrome carregou a capa genérica no catálogo e mostrou a busca rápida em tabela, sem rolagem horizontal a 375 px. O filtro de tipo foi exercitado pela URL com uma Data API simulada. Em PostgreSQL descartável, a nova migration classificou os 15 jogos, rejeitou um tipo inválido e a consulta anônima por título, ano e tipo retornou Celeste.
+
+A [nova migration](../supabase/migrations/20261207094923_add_game_type.sql) continua pendente no Supabase hospedado. Depois de aplicada com autorização, `GAMEDEX_GAME_TYPES=1` habilita o filtro. A avaliação acadêmica da adaptação de filmes para jogos segue a cargo do professor.
+
+### Verificações complementares
+
+- No Chrome com Supabase simulado, a URL de login ficou sem dados de formulário após um erro, o e-mail permaneceu no campo e a senha foi limpa. O título do jogo e o 404 em português foram exibidos.
+- O POST da busca por Server Action retornou Tunic para 2022 e lista vazia para 2000. O filtro de status, a ação de logout no cabeçalho e o estado mínimo retornado pelo endpoint de sessão foram verificados.
+- Os três [testes automatizados](../tests/production.test.mjs) passaram localmente. O [workflow](../.github/workflows/validate.yml) roda com uma Data API simulada. A execução no GitHub depende da publicação da branch.
+- `npm audit` registrou zero vulnerabilidades após a atualização do PostCSS para `8.5.34` sob o Next.js `15.5.29`.
+
+### Pontos pendentes
+
+A configuração do cadastro público fica a cargo do dono do Supabase. A [configuração local do Dependabot](../.github/dependabot.yml) prepara o npm para atualizações de segurança. A ativação dessas atualizações é feita nas configurações do repositório no GitHub. Capas oficiais e indicadores dedicados de carregamento nas rotas privadas e de detalhes ficam para outra revisão. O catálogo por URL ganhou um indicador próprio.

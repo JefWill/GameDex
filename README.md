@@ -53,15 +53,15 @@ Execute `npm start` depois do build para testar as rotas em modo de produção. 
 
 ## Estado atual
 
-| Rota | Funcionalidade em `v1.0.0` |
+| Rota | Funcionalidade |
 | --- | --- |
 | `/` | Apresentação e links para o catálogo e o backlog. |
-| `/catalogo` | Catálogo público, busca por título no servidor e filtro de ano na URL. |
-| `/catalogo/busca-rapida` | Busca no navegador com estado de carregamento e leitura da API própria. |
+| `/catalogo` | Catálogo público com capas, busca por título no servidor e filtros na URL. |
+| `/catalogo/busca-rapida` | Busca no navegador com carregamento e resultados em tabela pela API própria. |
 | `GET /api/jogos` | Route Handler público que devolve resultados em JSON e valida os filtros. |
 | `/jogos/[id]` | Detalhes públicos com ano, resumo, imagem e opção de adicionar ao backlog. Celeste e Hades são pré-gerados. Os demais jogos abrem sob demanda. |
 | `/login` | Formulário de e-mail e senha e mensagem para credenciais inválidas. |
-| `/backlog` | Lista privada com alteração de status, remoção e busca de jogos via Server Action. |
+| `/backlog` | Lista privada com filtro e alteração de status, remoção com confirmação e busca via Server Action. |
 
 Para testar o fluxo, abra um jogo no catálogo e selecione **Adicionar ao backlog**. Caso precise entrar, você volta ao jogo para confirmar a inclusão. Se já estiver em **Backlog**, pesquise em **Buscar para adicionar** e inclua o jogo direto pelo resultado. Um novo item começa em **Quero Jogar**. Uma inclusão duplicada preserva o status atual.
 
@@ -78,3 +78,4 @@ Ao pesquisar em **Buscar para adicionar**, o formulário autenticado envia um `P
 - [Resultados da validação da entrega 4](docs/requisitos.md#validação-da-entrega-4)
 - [Resultados da validação da entrega 5](docs/requisitos.md#validação-da-entrega-5)
 - [Validação final da versão `v1.0.0`](docs/requisitos.md#validação-final)
+- [Revisão após a entrega](docs/requisitos.md#revisão-após-a-entrega)
