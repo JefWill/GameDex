@@ -4,6 +4,7 @@ import { getSupabaseConfig } from "../../lib/supabase/config";
 import type { CatalogSearchResult, GameSummary } from "./model";
 
 const SAMPLE_GAME_IDS = ["celeste", "hades"];
+const CATALOG_TIMEOUT_MS = 4_000;
 
 type CatalogFilterInput = { titulo?: unknown; ano?: unknown };
 type GameDetails = GameSummary & { summary: string; image_path: string | null };
@@ -50,6 +51,7 @@ function createPublicCatalogClient(request: typeof fetch) {
 
   return createClient(config.url, config.publishableKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    db: { timeout: CATALOG_TIMEOUT_MS, retry: false },
     global: { fetch: request },
   });
 }
