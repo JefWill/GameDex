@@ -19,14 +19,14 @@ type BacklogEntry = {
 };
 
 export default async function BacklogPage({ searchParams }: {
-  searchParams: Promise<{ erro?: string | string[] }>;
+  searchParams: Promise<{ erro?: string | string[]; aviso?: string | string[] }>;
 }) {
   const session = await getAuthenticatedSupabase();
   if (session.status === "anonymous") redirect("/login");
   if (session.status === "unavailable") {
     return <section className="panel"><h1>Backlog</h1><p role="alert">{authUnavailableMessage}</p></section>;
   }
-  const { erro } = await searchParams;
+  const { erro, aviso } = await searchParams;
   const { data: entries, error } = await session.supabase.from("backlog_entries")
     .select("id,game_id,status,game:games(title,release_year)")
     .eq("user_id", session.user.id)
@@ -45,6 +45,7 @@ export default async function BacklogPage({ searchParams }: {
         </form>
       </div>
       {erro === "saida" && <p className="notice" role="alert">Não foi possível encerrar a sessão. Tente novamente.</p>}
+      {aviso === "removido" && <p className="notice" role="status">Jogo removido do backlog.</p>}
       {error ? (
         <p className="notice" role="alert">Não foi possível carregar o backlog. Recarregue a página para tentar novamente.</p>
       ) : entries.length === 0 ? (

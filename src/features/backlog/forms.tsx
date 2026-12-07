@@ -42,7 +42,9 @@ export function BacklogEntryControls({ id, status }: { id: string; status: Backl
           </label>
           <button className="primary-link" disabled={pending}>{updating ? "Salvando…" : "Salvar status"}</button>
         </form>
-        <form action={remove}>
+        <form action={remove} onSubmit={(event) => {
+          if (!window.confirm("Remover este jogo do backlog?")) event.preventDefault();
+        }}>
           <input type="hidden" name="item" value={id} />
           <button className="secondary-button" disabled={pending}>{removing ? "Removendo…" : "Remover"}</button>
         </form>

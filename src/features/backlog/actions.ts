@@ -64,5 +64,5 @@ export async function removeBacklogGame(_: BacklogActionResult | null, formData:
   if (!data) return { status: "error", message: "Item indisponível no seu backlog." };
 
   revalidatePath("/backlog");
-  return { status: "success", message: "Jogo removido do backlog." };
+  redirect("/backlog?aviso=removido");
 }
