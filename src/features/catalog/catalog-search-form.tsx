@@ -7,8 +7,8 @@ import { type FormEvent, useEffect, useState } from "react";
 export function CatalogSearchForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const currentTitle = searchParams.get("titulo") ?? "";
-  const currentYear = searchParams.get("ano") ?? "";
+  const currentTitle = searchParams?.get("titulo") ?? "";
+  const currentYear = searchParams?.get("ano") ?? "";
   const [title, setTitle] = useState(currentTitle);
   const [year, setYear] = useState(currentYear);
 
