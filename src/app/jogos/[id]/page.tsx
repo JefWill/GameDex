@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,7 +12,15 @@ export async function generateStaticParams() {
   return getSampleGameParams();
 }
 
-export default async function GameDetailsPage({ params }: { params: Promise<{ id: string }> }) {
+type GamePageProps = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({ params }: GamePageProps): Promise<Metadata> {
+  const { id } = await params;
+  const game = isGameId(id) ? await getGame(id) : null;
+  return { title: game?.title ?? "Jogo não encontrado" };
+}
+
+export default async function GameDetailsPage({ params }: GamePageProps) {
   const { id } = await params;
   if (!isGameId(id)) notFound();
   const game = await getGame(id);

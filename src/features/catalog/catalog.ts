@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
+import { cache } from "react";
 import { getSupabaseConfig } from "../../lib/supabase/config";
 import type { CatalogSearchResult, GameSummary } from "./model";
 import { isGameType } from "./game-types";
@@ -92,7 +93,7 @@ export async function searchGames(input: CatalogFilterInput, options?: { titleRe
   }
 }
 
-export async function getGame(id: string) {
+export const getGame = cache(async (id: string) => {
   const client = createPublicCatalogClient((input, init) => fetch(input, { ...init, next: { revalidate: 300 } }));
   const { data, error } = await client.from("games")
     .select("id,title,release_year,summary,image_path")
@@ -102,7 +103,7 @@ export async function getGame(id: string) {
 
   if (error) throw new Error("Não foi possível consultar os detalhes do jogo.");
   return data;
-}
+});
 
 export async function getSampleGameParams() {
   return Promise.all(SAMPLE_GAME_IDS.map(async (id) => {
