@@ -444,3 +444,13 @@ deixe esse trecho indicado para eu completar.
 **Solicitação:** corrigir, em uma branch nova e com commits separados, o relatório de revisão de `f070c8f`. O relatório descreveu problemas no cache de detalhes no Windows, na recuperação de falhas do catálogo e do Auth, na confirmação de remoção, no timeout e na validação de IDs. Também pediu alinhar as receitas R14, R16 e R18, revisar problemas menores e deixou melhorias para depois das correções.  
 **Restrições:** manter os requisitos das receitas, preservar as migrations aplicadas, validar cada item e aguardar confirmação do dono para alterações no Supabase hospedado.  
 **Rastreabilidade:** [revisão após a entrega](requisitos.md#revisão-após-a-entrega).
+
+## IA-009 · Pendências após a revisão · 07/12/2026
+
+**Ferramenta:** Codex.
+
+**Solicitação:** continuar a branch `fix/revisao-gamedex` a partir de `835a0e6`. Preservar o filtro e mostrar só o aviso da última alteração ou remoção no backlog, isolar o build da suíte, aplicar o tema às telas 404 e 500 e manter um único título principal no catálogo sem perder o reuso da busca rápida. Conferir a observação de que o menu de sessão some enquanto o cabeçalho consulta a autenticação.
+
+**Restrições:** organizar as correções em commits locais, preservar a `main` e a tag `v1.0.0`, manter credenciais fora do Git e aguardar autorização do dono para publicação ou alterações no Supabase hospedado.
+
+**Rastreabilidade:** [verificação das pendências](requisitos.md#verificação-das-pendências).

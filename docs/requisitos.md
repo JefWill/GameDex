@@ -207,3 +207,19 @@ A [nova migration](../supabase/migrations/20261207094923_add_game_type.sql) cont
 ### Pontos pendentes
 
 A configuração do cadastro público fica a cargo do dono do Supabase. A [configuração local do Dependabot](../.github/dependabot.yml) prepara o npm para atualizações de segurança. A ativação dessas atualizações é feita nas configurações do repositório no GitHub. Capas oficiais e indicadores dedicados de carregamento nas rotas privadas e de detalhes ficam para outra revisão. O catálogo por URL ganhou um indicador próprio.
+
+## Verificação das pendências
+
+Em 07/12/2026, a revisão continuou a partir de `835a0e6` em `fix/revisao-gamedex`. Os testes de navegador usaram o servidor de produção local com Auth e Data API simulados.
+
+| Itens | Resultado observado | Local da evidência |
+| --- | --- | --- |
+| 1 a 3 · Backlog | Alterar e remover exibiram um único aviso da última mutação, com e sem filtro. A URL manteve o filtro quando o jogo saiu da lista e quando ela ficou vazia. Cancelar a remoção manteve o item. | Chrome e [avisos compartilhados pelas ações](../src/features/backlog/forms.tsx). |
+| 4 · Build da suíte | O identificador do build principal, o HTML pré-gerado de Celeste, `tsconfig.json` e `next-env.d.ts` tiveram os mesmos hashes antes e depois da suíte. O `npm start` subsequente serviu o resumo de Celeste do catálogo hospedado. | [Suíte de produção](../tests/production.test.mjs). |
+| 5 · Telas de erro | IDs malformados retornaram `404` com `no-store` e sem erros de gravação de cache. Falha no catálogo devolveu `500` e o jogo voltou a abrir com `200` após a recuperação. No Chrome, as duas telas exibiram o tema escuro, o menu e um link funcional para o catálogo. | [Testes HTTP](../tests/production.test.mjs), [tela 404](../src/pages/jogo-nao-encontrado.tsx) e [tela 500](../src/pages/500.tsx). |
+| 6 · R14 | Com o bloco de busca rápida aberto, o catálogo manteve um único `h1`. Na rota dedicada, o título «Busca rápida» e o aviso ficaram visíveis. | Chrome, [layout do catálogo](<../src/app/catalogo/(consulta-url)/layout.tsx>) e [layout da busca rápida](../src/app/catalogo/busca-rapida/layout.tsx). |
+| Menu de sessão | O menu permaneceu visível durante uma navegação com a resposta de `/api/sessao` retida. Após sair, os controles sumiram e o endpoint confirmou sessão anônima. | Chrome e [menu de sessão](../src/features/auth/session-menu.tsx). |
+
+`npm run lint`, `npm run typecheck`, `npm test` (três testes) e `npm run build` após a suíte passaram. O build final pré-gerou Celeste e Hades.
+
+Continuam pendentes a aplicação hospedada da migration de tipos e a ativação do filtro, a publicação da branch, a decisão sobre cadastro público e a ativação do Dependabot no GitHub. O teste desta revisão usou acesso somente de leitura ao catálogo hospedado.
