@@ -23,11 +23,15 @@ async function mutateBacklog(_: BacklogActionResult | null, data: FormData): Pro
 
 export function BacklogMutationFeedback({ children }: { children: ReactNode }) {
   const [result, submit, pending] = useActionState(mutateBacklog, null);
+  const feedback = pending ? null : result;
 
   return (
     <BacklogFeedback.Provider value={{ submit, pending }}>
-      <ActionMessage result={pending ? null : result} />
       {children}
+      <div className="backlog-feedback">
+        <p role="alert" aria-atomic="true">{feedback?.status === "error" ? feedback.message : null}</p>
+        <p role="status" aria-atomic="true">{feedback?.status !== "error" ? feedback?.message : null}</p>
+      </div>
     </BacklogFeedback.Provider>
   );
 }

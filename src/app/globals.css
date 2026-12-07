@@ -112,6 +112,34 @@ button.primary-link:disabled, button.secondary-button:disabled { opacity: 0.55; 
 .backlog-header { justify-content: space-between; align-items: flex-start; }
 .backlog-list { list-style: none; margin-block: 1rem 0; padding: 0; }
 .backlog-search { border-top: 1px solid #33394e; margin-top: 1.5rem; padding-top: 0.75rem; }
+.page:has(.backlog-feedback) {
+  padding-block-end: calc(7rem + env(safe-area-inset-bottom));
+}
+.backlog-feedback {
+  position: fixed;
+  z-index: 10;
+  inset-inline: 1rem;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+.backlog-feedback p {
+  margin: 0;
+}
+.backlog-feedback p:not(:empty) {
+  width: min(100%, 42rem);
+  padding: 0.75rem 1rem;
+  border: 1px solid #769e68;
+  border-radius: 0.65rem;
+  background: #202d24;
+  color: #f0f2fa;
+  box-shadow: 0 0.25rem 1rem #0008;
+}
+.backlog-feedback p[role="alert"]:not(:empty) {
+  border-color: #d69191;
+  background: #38252d;
+}
 .backlog-list > li { border-top: 1px solid #33394e; padding-block: 1rem; }
 .backlog-list h2, .backlog-meta { margin-block: 0 0.5rem; }
 .backlog-meta { color: #c6cce0; }
