@@ -223,3 +223,14 @@ Em 07/12/2026, a revisão continuou a partir de `835a0e6` em `fix/revisao-gamede
 `npm run lint`, `npm run typecheck`, `npm test` (três testes) e `npm run build` após a suíte passaram. O build final pré-gerou Celeste e Hades.
 
 Continuam pendentes a aplicação hospedada da migration de tipos e a ativação do filtro, a publicação da branch, a decisão sobre cadastro público e a ativação do Dependabot no GitHub. O teste desta revisão usou acesso somente de leitura ao catálogo hospedado.
+
+## Avisos, capas e preparação de publicação
+
+| Melhoria | Resultado observado | Evidência |
+| --- | --- | --- |
+| Aviso do backlog | Em Chrome a 1280 × 768 e 375 × 768, a faixa apareceu ao adicionar o último de oito resultados e deixou o botão acima dela. O resultado substituiu o anterior, os dois elementos para anúncios permaneceram montados e erros usaram `role="alert"`. Alterar e remover preservaram a URL com filtro. Nos detalhes, a confirmação apareceu junto do botão. O teste usou Auth e Data API simulados. | [Componente do aviso](../src/features/backlog/forms.tsx) e [estilos](../src/app/globals.css). |
+| Capas | As 15 imagens pesquisadas responderam `200` como JPEG no CDN oficial da Steam. Esta verificação cobre a disponibilidade das fontes. | [Lista de jogos e fontes](capas.md). |
+| Supabase hospedado | A leitura do histórico retornou apenas as duas migrations iniciais. A migration de tipos segue pendente. | [Migrations locais](../supabase/migrations). |
+| Rotas para publicação | Em modo de produção local com o catálogo hospedado, home, catálogo, busca rápida, `GET /api/jogos` e detalhes de Celeste e Portal 2 responderam `200`. `/jogos/CELESTE` redirecionou com `308`, o ID malformado retornou `404` e o backlog sem sessão redirecionou para o login. | Verificação HTTP local. |
+
+`npm run lint`, `npm run typecheck`, os três testes de `npm test` e `npm run build` passaram com Next.js 15.5.29. O build pré-gerou Celeste e Hades. A preparação da Vercel usa a raiz do repositório, Node.js 24.x e funções em São Paulo. O autor decidiu manter aberto o cadastro público. O endereço publicado e o fluxo com conta real ficam para a validação de publicação. [Configuração](../vercel.json) e [instruções](../README.md#publicação-na-vercel).

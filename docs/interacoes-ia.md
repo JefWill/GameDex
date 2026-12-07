@@ -454,3 +454,13 @@ deixe esse trecho indicado para eu completar.
 **Restrições:** organizar as correções em commits locais, preservar a `main` e a tag `v1.0.0`, manter credenciais fora do Git e aguardar autorização do dono para publicação ou alterações no Supabase hospedado.
 
 **Rastreabilidade:** [verificação das pendências](requisitos.md#verificação-das-pendências).
+
+## IA-010 · Avisos do backlog, capas e publicação · 07/12/2026
+
+**Ferramenta:** Codex.
+
+**Solicitação:** partindo de `a660c24`, tornar o aviso das mutações do backlog visível em qualquer ponto da página, cobrir desktop e celular, manter os filtros e preservar o aviso em linha nos detalhes. Planejar capas por jogo e preparar o deploy do GameDex na Vercel, preservando as receitas 13 a 21 e o Next.js 15.
+
+**Esclarecimentos:** o autor pediu pesquisar as capas na internet e descartou a geração. Informou que tem permissão de uso e enviaria os termos. Autorizou push e integração na `main` e decidiu manter o cadastro público no Supabase aberto. A aplicação de migrations no ambiente hospedado e a publicação do app têm autorizações próprias.
+
+**Rastreabilidade:** [fontes das capas](capas.md) e [configuração da Vercel](../README.md#publicação-na-vercel).

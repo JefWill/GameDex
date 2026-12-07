@@ -79,3 +79,12 @@ Ao pesquisar em **Buscar para adicionar**, o formulário autenticado envia um `P
 - [Resultados da validação da entrega 5](docs/requisitos.md#validação-da-entrega-5)
 - [Validação final da versão `v1.0.0`](docs/requisitos.md#validação-final)
 - [Revisão após a entrega](docs/requisitos.md#revisão-após-a-entrega)
+- [Fontes das capas do catálogo](docs/capas.md)
+
+## Publicação na Vercel
+
+Na conta do proprietário, importe [JefWill/GameDex](https://github.com/JefWill/GameDex), selecione `main` como branch de produção e mantenha a raiz do repositório como diretório do projeto. Use Next.js e Node.js 24.x. O arquivo [`vercel.json`](vercel.json) configura as funções em São Paulo (`gru1`).
+
+Configure `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` no ambiente de produção antes de iniciar o build, que consulta o catálogo para pré-gerar Celeste e Hades. Use a chave publicável. Habilite `GAMEDEX_GAME_TYPES=1` após aplicar a migration de tipos ao banco de destino. Para a revisão hospedada, rode `supabase db push --dry-run` apontando para o projeto autorizado e confira a lista antes de aplicar migrations.
+
+No endereço publicado, confira a home, o catálogo, a busca rápida, `GET /api/jogos`, os detalhes de Celeste e Portal 2, o redirecionamento de `/jogos/CELESTE`, o 404 de `/jogos/nao_existe` e o redirecionamento de `/backlog` para login sem sessão. O proprietário verifica o login e o ciclo de adição, mudança de status e remoção com sua própria conta.
