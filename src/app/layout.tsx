@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { SessionMenu } from "../features/auth/session-menu";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/">Início</Link>
               <Link href="/catalogo">Catálogo</Link>
               <Link href="/backlog">Backlog</Link>
+              <SessionMenu />
             </nav>
           </div>
         </header>
