@@ -2,6 +2,8 @@
 
 Projeto individual de Jefferson Willame Sena de Medeiros para a Unidade 3 de Programação Web. O GameDex reúne um catálogo público de jogos e um backlog privado com os status **Quero Jogar**, **Jogando** e **Zerado**.
 
+A versão de apresentação está disponível em [GameDex na Vercel](https://gamedex-five.vercel.app). O deploy usa o código da [tag `v1.1.0`](https://github.com/JefWill/GameDex/tree/v1.1.0).
+
 ## Rodar localmente
 
 Use Node.js 24.14.1 ou uma versão mais recente da linha 24 e npm 11. A fundação foi preparada com Node.js 24.14.1 e npm 11.11.0. As versões das dependências diretas estão fixadas no `package.json` e o `package-lock.json` registra a instalação.
@@ -87,6 +89,8 @@ Ao pesquisar em **Buscar para adicionar**, o formulário autenticado envia um `P
 ## Publicação na Vercel
 
 Na conta do proprietário, importe [JefWill/GameDex](https://github.com/JefWill/GameDex), selecione `main` como branch de produção e mantenha a raiz do repositório como diretório do projeto. Use Next.js e Node.js 24.x. O arquivo [`vercel.json`](vercel.json) configura as funções em São Paulo (`gru1`).
+
+O deploy inicial foi feito pela CLI da Vercel a partir da tag `v1.1.0`. O deploy automático pelo GitHub depende de conectar o repositório na conta da Vercel.
 
 Configure `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` no ambiente de produção antes de iniciar o build, que consulta o catálogo para pré-gerar Celeste e Hades. Use a chave publicável. Habilite `GAMEDEX_GAME_TYPES=1` após aplicar a migration de tipos ao banco de destino.
 

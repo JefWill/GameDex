@@ -485,6 +485,14 @@ deixe esse trecho indicado para eu completar.
 
 **Rastreabilidade:** [roteiro](roteiro-apresentacao.md) e [validação para apresentação](requisitos.md#validação-para-apresentação).
 
+## IA-014 · Deploy da versão de apresentação · 07/12/2026
+
+**Ferramenta:** Codex.
+
+**Retomada:** o autor confirmou que concluiu a autenticação nas CLIs. O dry-run do Supabase confirmou as duas migrations esperadas. O deploy da Vercel foi feito pela CLI a partir dos arquivos versionados na tag `v1.1.0`. A tentativa de vincular o GitHub pediu uma conexão de login adicional na Vercel.
+
+**Rastreabilidade:** [publicação e verificações](requisitos.md#publicação-da-versão-de-apresentação).
+
 ## IA-012 · Cadastro e início pelo login · 07/12/2026
 
 **Ferramenta:** Claude Code.
