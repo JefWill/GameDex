@@ -7,7 +7,7 @@ export function QuickSearchDisclosure({ children }: { children: ReactNode }) {
 
   return (
     <details onToggle={(event) => setOpen(event.currentTarget.open)}>
-      <summary>Testar a busca rápida nesta página</summary>
+      <summary>Busca rápida</summary>
       {open && children}
     </details>
   );
