@@ -1,8 +1,20 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 import { authCookieOptions, getSupabaseConfig } from "./lib/supabase/config";
+import { isGameId } from "./features/catalog/game-id";
 
 export async function middleware(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith("/jogos/")) {
+    const id = request.nextUrl.pathname.slice("/jogos/".length);
+    const canonical = id.toLowerCase();
+    if (id !== canonical && isGameId(canonical)) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/jogos/${canonical}`;
+      return NextResponse.redirect(url, 308);
+    }
+    return NextResponse.next();
+  }
+
   let response = NextResponse.next({ request });
   const config = getSupabaseConfig();
   if (!config) return response;
@@ -30,4 +42,4 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: "/backlog/:path*" };
+export const config = { matcher: ["/backlog/:path*", "/jogos/:id"] };
