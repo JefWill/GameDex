@@ -5,9 +5,16 @@ import { isGameId } from "./features/catalog/game-id";
 
 export async function middleware(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith("/jogos/")) {
-    const id = request.nextUrl.pathname.slice("/jogos/".length);
-    const canonical = id.toLowerCase();
-    if (id !== canonical && isGameId(canonical)) {
+    const segment = request.nextUrl.pathname.slice("/jogos/".length);
+    let canonical: string;
+    try {
+      canonical = decodeURIComponent(segment).toLowerCase();
+    } catch {
+      return invalidGameId();
+    }
+    if (!isGameId(canonical)) return invalidGameId();
+
+    if (segment !== canonical) {
       const url = request.nextUrl.clone();
       url.pathname = `/jogos/${canonical}`;
       return NextResponse.redirect(url, 308);
@@ -40,6 +47,13 @@ export async function middleware(request: NextRequest) {
 
   await supabase.auth.getClaims();
   return response;
+}
+
+function invalidGameId() {
+  return new NextResponse("Jogo não encontrado.", {
+    status: 404,
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+  });
 }
 
 export const config = { matcher: ["/backlog/:path*", "/jogos/:id"] };

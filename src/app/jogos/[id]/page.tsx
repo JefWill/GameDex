@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddBacklogForm } from "../../../features/backlog/forms";
 import { getGame, getSampleGameParams } from "../../../features/catalog/catalog";
+import { isGameId } from "../../../features/catalog/game-id";
 
 export const dynamicParams = true;
 
@@ -12,6 +13,7 @@ export async function generateStaticParams() {
 
 export default async function GameDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (!isGameId(id)) notFound();
   const game = await getGame(id);
   if (!game) notFound();
 
