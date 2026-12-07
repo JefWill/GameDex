@@ -2,25 +2,25 @@
 
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "../../lib/supabase/server";
+import { authUnavailableMessage } from "../../lib/supabase/config";
 import { isGameId } from "../catalog/game-id";
 
-export async function login(formData: FormData) {
+export async function login(_: string | null, formData: FormData): Promise<string> {
   const email = formData.get("email");
   const password = formData.get("password");
   const requestedGame = formData.get("jogo");
   const game = isGameId(requestedGame) ? requestedGame : null;
-  const gameQuery = game ? `&jogo=${encodeURIComponent(game)}` : "";
 
   if (typeof email !== "string" || !email.trim() || typeof password !== "string" || !password) {
-    redirect(`/login?erro=campos${gameQuery}`);
+    return "Preencha o e-mail e a senha.";
   }
 
   const supabase = await createSupabaseServerClient({ writeCookies: true });
-  if (!supabase) redirect(`/login?erro=indisponivel${gameQuery}`);
+  if (!supabase) return authUnavailableMessage;
 
   const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-  if (error?.code === "invalid_credentials") redirect(`/login?erro=credenciais${gameQuery}`);
-  if (error) redirect(`/login?erro=indisponivel${gameQuery}`);
+  if (error?.code === "invalid_credentials") return "E-mail ou senha incorretos.";
+  if (error) return authUnavailableMessage;
 
   redirect(game ? `/jogos/${encodeURIComponent(game)}` : "/backlog");
 }
