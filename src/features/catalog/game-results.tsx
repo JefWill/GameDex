@@ -44,7 +44,7 @@ export function GameResults({ games, renderAction, asTable = false, heading: Hea
 function GameResultTitle({ game }: { game: GameSummary }) {
   return (
     <div className="catalog-result-title">
-      <Image src={game.image_path || "/images/game-cover.png"} alt="" width={36} height={45} />
+      <Image src={game.image_path || "/images/game-cover.png"} alt="" width={36} height={54} />
       <Link href={`/jogos/${encodeURIComponent(game.id)}`}>{game.title}</Link>
     </div>
   );

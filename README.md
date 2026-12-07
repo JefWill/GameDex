@@ -19,14 +19,13 @@ Abra [localhost:3000](http://localhost:3000). Configure o Supabase para consulta
 
 Use um projeto Supabase autorizado para o GameDex, com Data API e autenticação por e-mail e senha habilitadas. Copie `.env.example` para `.env.local`, preencha `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` com a URL e a chave publicável do projeto e reinicie `npm run dev`. A conta de demonstração usa o mesmo formulário de login de qualquer conta autorizada.
 
-Com a [CLI do Supabase](https://supabase.com/docs/guides/cli/getting-started) instalada, autentique-a e vincule a pasta ao projeto autorizado:
+Com a [CLI v3 do Supabase](https://supabase.com/docs/guides/cli/getting-started) instalada, autentique-a e vincule a pasta ao projeto autorizado. Confira as migrations que ainda precisam ser aplicadas.
 
 ```sh
 supabase login
 supabase link --project-ref REFERENCIA_DO_PROJETO
-supabase migration list --linked
-supabase db push --dry-run
-supabase db push
+supabase migration list --remote
+supabase db push --dry-run --remote
 ```
 
 O Supabase aplica as migrations nesta ordem:
@@ -34,12 +33,13 @@ O Supabase aplica as migrations nesta ordem:
 1. [`20261206205100_create_games_and_backlog.sql`](supabase/migrations/20261206205100_create_games_and_backlog.sql) cria tabelas, restrições, grants e políticas de RLS.
 2. [`20261206205113_seed_games.sql`](supabase/migrations/20261206205113_seed_games.sql) carrega 15 jogos com IDs estáveis.
 3. [`20261207094923_add_game_type.sql`](supabase/migrations/20261207094923_add_game_type.sql) adiciona os tipos de jogo. Ative o filtro com `GAMEDEX_GAME_TYPES=1` no ambiente depois de aplicar essa migration ao banco que a aplicação usa.
+4. [`20261207173336_add_official_game_covers.sql`](supabase/migrations/20261207173336_add_official_game_covers.sql) associa as 15 capas ao catálogo inicial.
 
 Em **Authentication → Users**, um administrador pode preparar contas de demonstração com endereços distintos e confirmados. Mantenha senhas, chaves secretas e parâmetros locais de conexão fora do Git. A aplicação usa a chave publicável e a sessão do usuário. Os resultados das verificações do ambiente hospedado constam na [matriz de requisitos](docs/requisitos.md#validação-da-entrega-4).
 
 ## Verificações
 
-Para executar `npm run build`, deixe a URL e a chave publicável disponíveis no ambiente do processo ou em `.env.local` e aplique as migrations na ordem acima. A tabela `games` deve estar acessível pela Data API e conter os IDs `celeste` e `hades`, usados na pré-geração. Mantenha a mesma configuração ao iniciar o servidor para atender buscas e detalhes sob demanda. Se um jogo tiver capa, use em `image_path` o caminho público de uma imagem local, por exemplo `/images/celeste.png`. O GameDex fornece uma capa genérica para os registros sem imagem.
+Para executar `npm run build`, deixe a URL e a chave publicável disponíveis no ambiente do processo ou em `.env.local`. A tabela `games` deve estar acessível pela Data API e conter os IDs `celeste` e `hades`, usados na pré-geração. Mantenha a mesma configuração ao iniciar o servidor para atender buscas e detalhes sob demanda. O campo `image_path` aponta para uma imagem local, por exemplo `/images/celeste.jpg`. Registros sem imagem usam a capa genérica.
 
 ```sh
 npm run lint
@@ -85,6 +85,8 @@ Ao pesquisar em **Buscar para adicionar**, o formulário autenticado envia um `P
 
 Na conta do proprietário, importe [JefWill/GameDex](https://github.com/JefWill/GameDex), selecione `main` como branch de produção e mantenha a raiz do repositório como diretório do projeto. Use Next.js e Node.js 24.x. O arquivo [`vercel.json`](vercel.json) configura as funções em São Paulo (`gru1`).
 
-Configure `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` no ambiente de produção antes de iniciar o build, que consulta o catálogo para pré-gerar Celeste e Hades. Use a chave publicável. Habilite `GAMEDEX_GAME_TYPES=1` após aplicar a migration de tipos ao banco de destino. Para a revisão hospedada, rode `supabase db push --dry-run` apontando para o projeto autorizado e confira a lista antes de aplicar migrations.
+Configure `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` no ambiente de produção antes de iniciar o build, que consulta o catálogo para pré-gerar Celeste e Hades. Use a chave publicável. Habilite `GAMEDEX_GAME_TYPES=1` após aplicar a migration de tipos ao banco de destino.
+
+Antes de aplicar a migration de capas, publique a versão que contém os arquivos em `public/images/`. Rode `supabase db push --dry-run --remote` no projeto autorizado e confira a lista. A migration de tipos também é aplicada se ainda estiver pendente. Execute `supabase db push --remote` após autorização do dono. As páginas de detalhes podem levar até cinco minutos para mostrar as capas.
 
 No endereço publicado, confira a home, o catálogo, a busca rápida, `GET /api/jogos`, os detalhes de Celeste e Portal 2, o redirecionamento de `/jogos/CELESTE`, o 404 de `/jogos/nao_existe` e o redirecionamento de `/backlog` para login sem sessão. O proprietário verifica o login e o ciclo de adição, mudança de status e remoção com sua própria conta.

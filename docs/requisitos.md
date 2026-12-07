@@ -234,3 +234,10 @@ Continuam pendentes a aplicação hospedada da migration de tipos e a ativação
 | Rotas para publicação | Em modo de produção local com o catálogo hospedado, home, catálogo, busca rápida, `GET /api/jogos` e detalhes de Celeste e Portal 2 responderam `200`. `/jogos/CELESTE` redirecionou com `308`, o ID malformado retornou `404` e o backlog sem sessão redirecionou para o login. | Verificação HTTP local. |
 
 `npm run lint`, `npm run typecheck`, os três testes de `npm test` e `npm run build` passaram com Next.js 15.5.29. O build pré-gerou Celeste e Hades. A preparação da Vercel usa a raiz do repositório, Node.js 24.x e funções em São Paulo. O autor decidiu manter aberto o cadastro público. O endereço publicado e o fluxo com conta real ficam para a validação de publicação. [Configuração](../vercel.json) e [instruções](../README.md#publicação-na-vercel).
+
+## Integração das capas oficiais
+
+- **Migration.** PostgreSQL descartável aplicou as quatro migrations em ordem. A role `anon` leu os 15 caminhos para arquivos JPEG locais. Um registro adicional manteve `image_path` vazio. Cada arquivo copiado correspondeu ao JPEG original de 600 × 900 px. [Migration](../supabase/migrations/20261207173336_add_official_game_covers.sql).
+- **R16, R18 e R21.** Em produção local com Data API simulada, o Chrome carregou as 15 capas e a capa genérica na lista, na busca rápida em tabela e nos detalhes a 1280 × 768 e 375 × 768. Foram verificadas a proporção das imagens, a descrição das capas nos detalhes e a presença do crédito no rodapé. [Origem das capas](capas.md).
+- **Build.** Lint, typecheck, os três testes de `npm test` e `npm run build` passaram. O build final pré-gerou Celeste e Hades com acesso somente de leitura ao catálogo hospedado.
+- **Publicação.** A aplicação hospedada da migration continua pendente. Os arquivos devem estar no app publicado antes de o banco passar a referenciá-los. [Ordem de publicação](../README.md#publicação-na-vercel).

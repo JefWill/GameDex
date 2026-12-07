@@ -32,7 +32,7 @@ export default async function GameDetailsPage({ params }: GamePageProps) {
         src={game.image_path || "/images/game-cover.png"}
         alt={game.image_path ? `Capa de ${game.title}` : ""}
         width={320}
-        height={400}
+        height={game.image_path ? 480 : 400}
       />
       <div>
         <h1>{game.title}</h1>

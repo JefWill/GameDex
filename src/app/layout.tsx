@@ -15,6 +15,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <SiteHeader><SessionMenu /></SiteHeader>
         <main className="container page">{children}</main>
+        <footer className="container site-footer">
+          Capas: direitos dos respectivos desenvolvedores e editoras.
+        </footer>
       </body>
     </html>
   );

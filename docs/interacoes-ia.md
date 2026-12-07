@@ -464,3 +464,13 @@ deixe esse trecho indicado para eu completar.
 **Esclarecimentos:** o autor pediu pesquisar as capas na internet e descartou a geração. Informou que tem permissão de uso e enviaria os termos. Autorizou push e integração na `main` e decidiu manter o cadastro público no Supabase aberto. A aplicação de migrations no ambiente hospedado e a publicação do app têm autorizações próprias.
 
 **Rastreabilidade:** [fontes das capas](capas.md) e [configuração da Vercel](../README.md#publicação-na-vercel).
+
+## IA-011 · Integração das capas oficiais · 07/12/2026
+
+**Ferramenta:** Codex.
+
+**Solicitação:** integrar as 15 capas da Steam fornecidas pelo autor à branch `fix/revisao-gamedex`, criar uma migration local, ajustar as proporções mantendo a capa genérica, exibir o crédito e verificar catálogo, busca rápida e detalhes em desktop e celular.
+
+**Restrições:** registrar a origem e a situação dos direitos das imagens. Push, deploy e alteração no Supabase hospedado exigem autorização.
+
+**Rastreabilidade:** [capas do catálogo](capas.md).
