@@ -14,7 +14,7 @@ export function SearchFields({ values, onChange, disabled }: {
       </label>
       <label>
         Ano (opcional)
-        <input name="ano" inputMode="numeric" maxLength={4} value={values.year} disabled={disabled}
+        <input name="ano" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} value={values.year} disabled={disabled}
           onChange={(event) => onChange({ ...values, year: event.target.value })} />
       </label>
     </>
